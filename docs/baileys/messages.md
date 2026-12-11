@@ -31,6 +31,8 @@ Send or apply retry request using the connected WhatsApp account and return the 
 |---|---:|---|
 | `node` | yes | BinaryNode |
 | `forceIncludeKeys` | no | boolean |
+| `statusSessionMode` | no | 0 \| 2 \| 1 \| 3 |
+| `decodedStatusKind` | no | "personal" \| "group" \| "channel" |
 
 Response `result` structure:
 
@@ -152,6 +154,7 @@ Send a delivery, read, played, or other receipt for a message.
 | `participant` | yes | Participant WhatsApp JIDs, each including the @s.whatsapp.net suffix. |
 | `messageIds` | yes | string[] |
 | `type` | yes | MessageReceiptType |
+| `receiptClass` | no | "status" |
 
 Response `result` structure:
 
@@ -626,7 +629,7 @@ Response `result` structure:
 
 ## Send Message (`sendMessage`)
 
-Send a Baileys message payload directly to a chat or group.
+Send a Baileys message payload directly to a chat or group. An @lid returned by this instance in a join-request record is authoritative and can be used without a phone-number mapping.
 
 `POST /baileys/messages/sendMessage/{instanceName}`
 
