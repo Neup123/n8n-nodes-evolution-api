@@ -118,6 +118,15 @@ Response `result` structure:
       "type": "boolean",
       "description": "boolean"
     },
+    "memberShareGroupHistoryMode": {
+      "type": "string",
+      "enum": [
+        "admin_share",
+        "all_member_share",
+        "all_member_share_toggle_on"
+      ],
+      "description": "GroupMemberShareHistoryMode"
+    },
     "isCommunity": {
       "type": "boolean",
       "description": "Whether the metadata represents a parent community."
@@ -179,6 +188,7 @@ Create a WhatsApp group and add the supplied participants.
 |---|---:|---|
 | `subject` | yes | string |
 | `participants` | yes | Participant WhatsApp JIDs, each including the @s.whatsapp.net suffix. |
+| `options` | no | GroupCreateOptions |
 
 Response `result` structure:
 
@@ -286,6 +296,15 @@ Response `result` structure:
       "type": "boolean",
       "description": "boolean"
     },
+    "memberShareGroupHistoryMode": {
+      "type": "string",
+      "enum": [
+        "admin_share",
+        "all_member_share",
+        "all_member_share_toggle_on"
+      ],
+      "description": "GroupMemberShareHistoryMode"
+    },
     "isCommunity": {
       "type": "boolean",
       "description": "Whether the metadata represents a parent community."
@@ -376,7 +395,7 @@ Response `result` structure:
 
 ## Request Participants List (`groupRequestParticipantsList`)
 
-List pending requests from people who want to join a group.
+List pending requests with the authoritative participant JID/LID used for moderation and the username used for display when WhatsApp supplies it.
 
 `POST /baileys/groups/groupRequestParticipantsList/{instanceName}`
 
@@ -407,7 +426,7 @@ Approve or reject pending group join requests.
 | Field | Required | Meaning |
 |---|---:|---|
 | `jid` | yes | WhatsApp group JID ending in @g.us. |
-| `participants` | yes | Participant WhatsApp JIDs, each including the @s.whatsapp.net suffix. |
+| `participants` | yes | Authoritative participant JIDs from the join-request list. Both @lid and @s.whatsapp.net identifiers are accepted; a phone number is not required when WhatsApp supplies an @lid. |
 | `action` | yes | Action performed by Group Request Participants Update. |
 
 Response `result` structure:
@@ -750,6 +769,15 @@ Response `result` structure:
     "joinApprovalMode": {
       "type": "boolean",
       "description": "boolean"
+    },
+    "memberShareGroupHistoryMode": {
+      "type": "string",
+      "enum": [
+        "admin_share",
+        "all_member_share",
+        "all_member_share_toggle_on"
+      ],
+      "description": "GroupMemberShareHistoryMode"
     },
     "isCommunity": {
       "type": "boolean",

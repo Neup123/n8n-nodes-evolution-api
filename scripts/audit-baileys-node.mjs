@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 const require = createRequire(import.meta.url);
 const { EvolutionApiBaileys7 } = require('../dist/nodes/EvolutionApi/EvolutionApiBaileys7.node.js');
@@ -143,7 +144,7 @@ assert.equal(requests.length, 4, 'HTTP errors are not retried');
 console.log('Candidate GIF video request fixtures passed.');
 
 /* Exact generated stable method set; newly optional fields remain opt-in for saved RC14 workflows. */
-const candidateManifest = JSON.parse((await import('node:fs/promises')).readFile ? await (await import('node:fs/promises')).readFile(new URL('../docs/baileys/contract-version.json', import.meta.url), 'utf8') : '{}');
+const candidateManifest = JSON.parse(await readFile(new URL('../docs/baileys/contract-version.json', import.meta.url), 'utf8'));
 assert.equal(candidateManifest.baileys, '7.2.0');
 assert.deepEqual(Object.keys(BAILEYS_METHOD_METADATA).sort(), candidateManifest.methods);
 async function invokeFixture(resource, operation, parameters) {
