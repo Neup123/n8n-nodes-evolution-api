@@ -108,3 +108,7 @@ This project is based on the [n8n-nodes-evolution-api](https://github.com/oriond
 ## Evolution API 5.2 settings templates
 
 See [settings-template compatibility](./docs/settings-template-compatibility.md) for precedence, assignment operations, and per-request overrides.
+
+## Candidate Evolution / Baileys 7.2 compatibility (unreleased)
+
+The draft server candidate [b0a77d1](https://github.com/Neup123/evolution-api/tree/b0a77d199effa8fa3a2a2145f304085588b0520b) (Evolution integration PR #115) exposes optional `gifPlayback` and `gifAttribution` on `POST /message/sendMedia/{instanceName}`. In Message → Send Video, select either field explicitly under Options. Attribution: 0 = None, 1 = GIPHY, 2 = TENOR. Existing workflows omit both keys; no server upgrade is required for unchanged sends. Only use the new options on a server that implements them. A PENDING response is not proof of delivery. The optional group history, native status, interactive, linked-media, newsletter and VoIP capabilities are not enabled by this draft; their activation and versioned method-contract sync remain separate acceptance gates. No live WhatsApp traffic or production changes.

@@ -412,6 +412,25 @@ export const messagesFields: INodeProperties[] = [
 		default: {},
 		options: [
 			{
+				displayName: 'GIF Playback',
+				name: 'gifPlayback',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to loop a compatible video as a GIF (requires the upgraded Evolution API)',
+			},
+			{
+				displayName: 'GIF Attribution',
+				name: 'gifAttribution',
+				type: 'options',
+				options: [
+					{ name: 'None', value: 0 },
+					{ name: 'GIPHY', value: 1 },
+					{ name: 'TENOR', value: 2 },
+				],
+				default: 0,
+				description: 'GIF provider attribution (requires the upgraded Evolution API)',
+			},
+			{
 				displayName: 'Delay',
 				name: 'delay',
 				type: 'number',
