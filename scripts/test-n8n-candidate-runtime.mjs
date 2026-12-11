@@ -59,6 +59,16 @@ const workflow = (id, options) => ({
   ],
   connections: { 'Manual Trigger': { main: [[{ node: 'Send Video', type: 'main', index: 0 }]] } },
 });
+const nativeWorkflow = (id, resource, operation, parameters) => {
+  const w = workflow(id, {});
+  w.nodes[1].name = 'Baileys Operation';
+  w.nodes[1].parameters = { resource, operation, instanceName: 'fixture-instance', ...parameters };
+  w.connections['Manual Trigger'].main[0][0].node = 'Baileys Operation';
+  return w;
+};
+const retryParams = { baileys_sendRetryRequest_node: '{"tag":"receipt","attrs":{}}' };
+const receiptParams = { baileys_sendReceipt_jid: '15551234567@s.whatsapp.net', baileys_sendReceipt_participant: '15551234567@s.whatsapp.net', baileys_sendReceipt_messageIds: ['synthetic'], baileys_sendReceipt_type: 'read' };
+const groupParams = { baileys_groupCreate_subject: 'Synthetic group', baileys_groupCreate_participants: ['15551234567@s.whatsapp.net'] };
 try {
   console.log('N8N_VERSION', (await cli('--version')).trim());
   const credPath = join(temp, 'credentials.json');
@@ -67,14 +77,20 @@ try {
     workflow('FixtureLegacy001', {}),
     workflow('FixtureGif000001', { gifPlayback: true, gifAttribution: 2 }),
     workflow('FixtureGif000002', { gifPlayback: false, gifAttribution: 0 }),
+    nativeWorkflow('FixtureRetry0001', 'baileys-messages', 'sendRetryRequest', retryParams),
+    nativeWorkflow('FixtureRetry0002', 'baileys-messages', 'sendRetryRequest', { ...retryParams, baileys_sendRetryRequest_statusSessionMode: 0, baileys_sendRetryRequest_decodedStatusKind: 'group' }),
+    nativeWorkflow('FixtureReceip001', 'baileys-messages', 'sendReceipt', receiptParams),
+    nativeWorkflow('FixtureReceip002', 'baileys-messages', 'sendReceipt', { ...receiptParams, baileys_sendReceipt_receiptClass: 'status' }),
+    nativeWorkflow('FixtureGroup0001', 'baileys-groups', 'groupCreate', groupParams),
+    nativeWorkflow('FixtureGroup0002', 'baileys-groups', 'groupCreate', { ...groupParams, baileys_groupCreate_options: '{"memberShareGroupHistoryMode":"admin_share"}' }),
   ];
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 3);
-  for (const request of requests) {
+  assert.equal(requests.length, 9);
+  for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
     assert.equal(request.keyMatches, true);
@@ -87,7 +103,20 @@ try {
   assert.equal(requests[1].body.gifAttribution, 2);
   assert.equal(requests[2].body.gifPlayback, false);
   assert.equal(requests[2].body.gifAttribution, 0);
-  console.log('N8N_RUNTIME_PASS: 3 isolated workflows, exact HTTP request contracts');
+  for (const [index, path] of [[3, 'messages/sendRetryRequest'], [4, 'messages/sendRetryRequest'], [5, 'messages/sendReceipt'], [6, 'messages/sendReceipt'], [7, 'groups/groupCreate'], [8, 'groups/groupCreate']]) {
+    assert.equal(requests[index].method, 'POST');
+    assert.equal(requests[index].keyMatches, true);
+    assert.equal(requests[index].path, '/baileys/' + path + '/fixture-instance');
+  }
+  assert(!Object.hasOwn(requests[3].body, 'statusSessionMode'));
+  assert(!Object.hasOwn(requests[3].body, 'decodedStatusKind'));
+  assert.equal(requests[4].body.statusSessionMode, 0);
+  assert.equal(requests[4].body.decodedStatusKind, 'group');
+  assert(!Object.hasOwn(requests[5].body, 'receiptClass'));
+  assert.equal(requests[6].body.receiptClass, 'status');
+  assert(!Object.hasOwn(requests[7].body, 'options'));
+  assert.deepEqual(requests[8].body.options, { memberShareGroupHistoryMode: 'admin_share' });
+  console.log('N8N_RUNTIME_PASS: 9 isolated workflows, exact HTTP request contracts');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });

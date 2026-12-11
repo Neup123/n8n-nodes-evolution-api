@@ -141,3 +141,33 @@ videoError = new Error('Synthetic HTTP rejection');
 assert.equal((await sendVideo(videoContext({ gifPlayback: true }))).json.success, false);
 assert.equal(requests.length, 4, 'HTTP errors are not retried');
 console.log('Candidate GIF video request fixtures passed.');
+
+/* Exact generated stable method set; newly optional fields remain opt-in for saved RC14 workflows. */
+const candidateManifest = JSON.parse((await import('node:fs/promises')).readFile ? await (await import('node:fs/promises')).readFile(new URL('../docs/baileys/contract-version.json', import.meta.url), 'utf8') : '{}');
+assert.equal(candidateManifest.baileys, '7.2.0');
+assert.deepEqual(Object.keys(BAILEYS_METHOD_METADATA).sort(), candidateManifest.methods);
+async function invokeFixture(resource, operation, parameters) {
+	const saved = { resource, operation, instanceName: 'test-instance', ...parameters };
+	await executeBaileysMethod({
+		getNode: () => ({ name: 'Audit', type: 'CUSTOM.evolutionApiBaileys7', typeVersion: 1, position: [0, 0], parameters: saved }),
+		getNodeParameter: (name, _item, fallback) => saved[name] ?? fallback,
+		getCredentials: async () => ({ 'server-url': 'https://evolution.example', apikey: 'synthetic-instance-key' }),
+		helpers: { request: async (options) => { request = options; return { ok: true }; } },
+	});
+	return request.body;
+}
+const retryBase = { baileys_sendRetryRequest_node: '{"tag":"receipt","attrs":{}}' };
+const retryOld = await invokeFixture('baileys-messages', 'sendRetryRequest', retryBase);
+assert(!Object.hasOwn(retryOld, 'statusSessionMode'));
+assert(!Object.hasOwn(retryOld, 'decodedStatusKind'));
+const retryNew = await invokeFixture('baileys-messages', 'sendRetryRequest', { ...retryBase, baileys_sendRetryRequest_statusSessionMode: 0, baileys_sendRetryRequest_decodedStatusKind: 'group' });
+assert.equal(retryNew.statusSessionMode, 0);
+assert.equal(retryNew.decodedStatusKind, 'group');
+const receiptBase = { baileys_sendReceipt_jid: '15551234567@s.whatsapp.net', baileys_sendReceipt_participant: '15551234567@s.whatsapp.net', baileys_sendReceipt_messageIds: ['synthetic'], baileys_sendReceipt_type: 'read' };
+assert(!Object.hasOwn(await invokeFixture('baileys-messages', 'sendReceipt', receiptBase), 'receiptClass'));
+assert.equal((await invokeFixture('baileys-messages', 'sendReceipt', { ...receiptBase, baileys_sendReceipt_receiptClass: 'status' })).receiptClass, 'status');
+const groupBase = { baileys_groupCreate_subject: 'Synthetic group', baileys_groupCreate_participants: ['15551234567@s.whatsapp.net'] };
+assert(!Object.hasOwn(await invokeFixture('baileys-groups', 'groupCreate', groupBase), 'options'));
+assert(!Object.hasOwn(await invokeFixture('baileys-groups', 'groupCreate', { ...groupBase, baileys_groupCreate_options: '{}' }), 'options'));
+assert.deepEqual((await invokeFixture('baileys-groups', 'groupCreate', { ...groupBase, baileys_groupCreate_options: '{"memberShareGroupHistoryMode":"admin_share"}' })).options, { memberShareGroupHistoryMode: 'admin_share' });
+console.log('Stable contract manifest and legacy/new optional parameter fixtures passed.');
