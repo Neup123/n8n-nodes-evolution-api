@@ -53,7 +53,7 @@ const parameterLabels: Record<string, string> = {
 function parameterDescription(method: string, parameter: ParameterDefinition) {
 	const name = parameter.name;
 	if (method === 'getCatalog' && name === 'options')
-		return 'Enter JSON with optional jid (business owner @s.whatsapp.net), limit, and cursor. Omit jid to query the connected account catalog.';
+		return 'Enter JSON with optional jid (business owner PN or LID), limit, and opaque cursor. Omit jid to query the connected account catalog.';
 	if (method === 'fetchPrivacySettings' && name === 'force')
 		return 'Whether to bypass Baileys in-memory privacy state. Leave disabled for normal behavior.';
 	if (method === 'groupFetchAllParticipating' && name === 'includeParticipants')

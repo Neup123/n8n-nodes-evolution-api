@@ -145,7 +145,7 @@ console.log('Candidate GIF video request fixtures passed.');
 
 /* Exact generated stable method set; newly optional fields remain opt-in for saved RC14 workflows. */
 const candidateManifest = JSON.parse(await readFile(new URL('../docs/baileys/contract-version.json', import.meta.url), 'utf8'));
-assert.equal(candidateManifest.baileys, '7.2.0');
+assert.equal(candidateManifest.baileys, '7.2.1');
 assert.deepEqual(Object.keys(BAILEYS_METHOD_METADATA).sort(), candidateManifest.methods);
 async function invokeFixture(resource, operation, parameters) {
 	const saved = { resource, operation, instanceName: 'test-instance', ...parameters };
@@ -172,3 +172,23 @@ assert(!Object.hasOwn(await invokeFixture('baileys-groups', 'groupCreate', group
 assert(!Object.hasOwn(await invokeFixture('baileys-groups', 'groupCreate', { ...groupBase, baileys_groupCreate_options: '{}' }), 'options'));
 assert.deepEqual((await invokeFixture('baileys-groups', 'groupCreate', { ...groupBase, baileys_groupCreate_options: '{"memberShareGroupHistoryMode":"admin_share"}' })).options, { memberShareGroupHistoryMode: 'admin_share' });
 console.log('Stable contract manifest and legacy/new optional parameter fixtures passed.');
+
+/* 7.2.1 preserves opaque catalog cursors and optional participant PN output. */
+const catalogOptions = { jid: '123456789@lid', limit: 25, cursor: 'opaque:cursor-not-base64' };
+assert.deepEqual((await invokeFixture('baileys-business','getCatalog',{baileys_getCatalog_options:JSON.stringify(catalogOptions)})).options,catalogOptions);
+assert.deepEqual((await invokeFixture('baileys-business','getCatalog',{baileys_getCatalog_options:'{}'})).options,{});
+const collections = await invokeFixture('baileys-business','getCollections',{baileys_getCollections_jid:'123456789@lid',baileys_getCollections_limit:20});
+assert.deepEqual(collections,{jid:'123456789@lid',limit:20});
+const participantResult = {method:'groupParticipantsUpdate',result:[{status:'200',jid:'123456789@lid',phoneNumber:'15551234567@s.whatsapp.net',content:{tag:'participant',attrs:{}}},{status:'403',jid:'987654321@lid',content:{tag:'participant',attrs:{}}}]};
+const participantSaved = {resource:'baileys-groups',operation:'groupParticipantsUpdate',instanceName:'test-instance',baileys_groupParticipantsUpdate_jid:'120363000000000000@g.us',baileys_groupParticipantsUpdate_participants:['123456789@lid','987654321@lid'],baileys_groupParticipantsUpdate_action:'add'};
+const result = await executeBaileysMethod({
+  getNode:()=>({name:'Audit',type:'CUSTOM.evolutionApiBaileys7',typeVersion:1,position:[0,0],parameters:participantSaved}),
+  getNodeParameter:(name,_item,fallback)=>participantSaved[name]??fallback,
+  getCredentials:async()=>({'server-url':'https://evolution.example',apikey:'fixture-key'}),
+  helpers:{request:async(options)=>{request=options;return participantResult;}},
+});
+assert.deepEqual(result.json.data,participantResult);
+assert.deepEqual(request.body.participants,['123456789@lid','987654321@lid']);
+assert.equal(BAILEYS_METHOD_METADATA.groupParticipantsUpdate.response.items.properties.phoneNumber.type,'string');
+assert(!BAILEYS_METHOD_METADATA.groupParticipantsUpdate.response.items.required.includes('phoneNumber'));
+console.log('7.2.1 opaque cursor and optional participant PN fixtures passed.');

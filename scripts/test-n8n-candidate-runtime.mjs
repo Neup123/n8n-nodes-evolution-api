@@ -92,13 +92,18 @@ try {
   live.nodes[1].credentials.evolutionApi={id:credentials[1].id,name:credentials[1].name};
   const receipts = nativeWorkflow('FixtureArchive01','archive-api','receipts',{archiveInstanceName:'other-instance',archiveQuery:'{"limit":5}'});
   receipts.nodes[1].credentials.evolutionApi={id:credentials[1].id,name:credentials[1].name};
-  workflows.push(live,receipts);
+  workflows.push(live,receipts,
+    nativeWorkflow('FixtureCatalog01','baileys-business','getCatalog',{baileys_getCatalog_options:'{}'}),
+    nativeWorkflow('FixtureCatalog02','baileys-business','getCatalog',{baileys_getCatalog_options:JSON.stringify({jid:'123456789@lid',limit:25,cursor:'opaque:cursor-not-base64'})}),
+    nativeWorkflow('FixtureCollect01','baileys-business','getCollections',{baileys_getCollections_jid:'123456789@lid',baileys_getCollections_limit:20}),
+    nativeWorkflow('FixtureGroup0003','baileys-groups','groupParticipantsUpdate',{baileys_groupParticipantsUpdate_jid:'120363000000000000@g.us',baileys_groupParticipantsUpdate_participants:['123456789@lid','987654321@lid'],baileys_groupParticipantsUpdate_action:'add'}),
+  );
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 11);
+  assert.equal(requests.length, 15);
   for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
@@ -133,7 +138,16 @@ try {
   assert.equal(requests[10].path,'/archive/receipts/other-instance?limit=5');
   assert.equal(requests[10].otherKeyMatches,true);
   assert.equal(requests[10].archiveKeyMatches,true);
-  console.log('N8N_RUNTIME_PASS: 11 isolated workflows, exact HTTP request contracts, force-live and alternate credentials');
+  assert.equal(requests[11].path,'/baileys/business/getCatalog/fixture-instance');
+  assert.deepEqual(requests[11].body.options,{});
+  assert.equal(requests[12].path,'/baileys/business/getCatalog/fixture-instance');
+  assert.deepEqual(requests[12].body.options,{jid:'123456789@lid',limit:25,cursor:'opaque:cursor-not-base64'});
+  assert.equal(requests[13].path,'/baileys/business/getCollections/fixture-instance');
+  assert.deepEqual(requests[13].body,{jid:'123456789@lid',limit:20});
+  assert.equal(requests[14].path,'/baileys/groups/groupParticipantsUpdate/fixture-instance');
+  assert.deepEqual(requests[14].body,{jid:'120363000000000000@g.us',participants:['123456789@lid','987654321@lid'],action:'add'});
+  assert.ok(requests.slice(11).every(r=>r.keyMatches));
+  console.log('N8N_RUNTIME_PASS: 15 isolated workflows, exact HTTP request contracts, force-live, alternate credentials and opaque catalog cursors');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });
