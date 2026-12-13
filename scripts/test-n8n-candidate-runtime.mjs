@@ -13,7 +13,8 @@ const requests = [];
 const server = createServer(async (req, res) => {
   let payload = '';
   for await (const chunk of req) payload += chunk;
-  requests.push({ method: req.method, path: req.url, body: JSON.parse(payload || '{}'), keyMatches: req.headers.apikey === 'fixture-only-not-a-real-key' });
+  requests.push({ method: req.method, path: req.url, body: JSON.parse(payload || '{}'), keyMatches: req.headers.apikey === 'fixture-only-not-a-real-key', otherKeyMatches: req.headers.apikey === 'fixture-other-key', archiveKeyMatches: req.headers['x-archive-key'] === 'fixture-archive-key' });
+  if (req.url.startsWith('/archive/receipts/')) { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify([{messageId:'synthetic',receiptType:'read',receiptTimestamp:1700000010}])); return; }
   res.writeHead(201, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ status: 'PENDING', key: { id: 'synthetic-only' } }));
 });
@@ -47,6 +48,9 @@ const credentialId = 'FixtureCred00001';
 const credentials = [{
   id: credentialId, name: 'Isolated mock Evolution', type: 'evolutionApi',
   data: { 'server-url': 'http://127.0.0.1:' + address.port, apikey: 'fixture-only-not-a-real-key' },
+}, {
+  id: 'FixtureCred00002', name: 'Isolated alternate credentials', type: 'evolutionApi',
+  data: { 'server-url': 'http://127.0.0.1:' + address.port, apikey: 'fixture-other-key', archiveApiKey: 'fixture-archive-key' },
 }];
 const workflow = (id, options) => ({
   id, name: 'Synthetic video ' + id, active: false, settings: { executionOrder: 'v1' },
@@ -84,12 +88,17 @@ try {
     nativeWorkflow('FixtureGroup0001', 'baileys-groups', 'groupCreate', groupParams),
     nativeWorkflow('FixtureGroup0002', 'baileys-groups', 'groupCreate', { ...groupParams, baileys_groupCreate_options: '{"memberShareGroupHistoryMode":"admin_share"}' }),
   ];
+  const live = nativeWorkflow('FixtureLive00001','baileys-account','fetchBlocklist',{live:true,instanceName:'other-instance'});
+  live.nodes[1].credentials.evolutionApi={id:credentials[1].id,name:credentials[1].name};
+  const receipts = nativeWorkflow('FixtureArchive01','archive-api','receipts',{archiveInstanceName:'other-instance',archiveQuery:'{"limit":5}'});
+  receipts.nodes[1].credentials.evolutionApi={id:credentials[1].id,name:credentials[1].name};
+  workflows.push(live,receipts);
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 9);
+  assert.equal(requests.length, 11);
   for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
@@ -116,7 +125,15 @@ try {
   assert.equal(requests[6].body.receiptClass, 'status');
   assert(!Object.hasOwn(requests[7].body, 'options'));
   assert.deepEqual(requests[8].body.options, { memberShareGroupHistoryMode: 'admin_share' });
-  console.log('N8N_RUNTIME_PASS: 9 isolated workflows, exact HTTP request contracts');
+  assert.equal(requests[9].path,'/baileys/account/fetchBlocklist/other-instance?live=true');
+  assert.equal(requests[9].body.live,true);
+  assert.equal(requests[9].otherKeyMatches,true);
+  assert.equal(requests[9].keyMatches,false);
+  assert.equal(requests[10].method,'GET');
+  assert.equal(requests[10].path,'/archive/receipts/other-instance?limit=5');
+  assert.equal(requests[10].otherKeyMatches,true);
+  assert.equal(requests[10].archiveKeyMatches,true);
+  console.log('N8N_RUNTIME_PASS: 11 isolated workflows, exact HTTP request contracts, force-live and alternate credentials');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });
