@@ -28,7 +28,7 @@ const credentials=[{id:'FixtureCred00001',name:'Synthetic',type:'evolutionApi',d
 const cases=[['FixtureChoice001','\u{1f44d}','\u{1f44d}'],['FixtureLegacy001','\u{1f680}','\u{1f680}'],['FixtureExpr00001',"={{ '\\u{1f984}' }}",'\u{1f984}']];
 const workflows=cases.map(([id,reaction])=>({id,name:id,active:false,settings:{executionOrder:'v1'},nodes:[
 {id:'manual',name:'Manual Trigger',type:'n8n-nodes-base.manualTrigger',typeVersion:1,position:[0,0],parameters:{}},
-{id:'reaction',name:'Send Reaction',type:'CUSTOM.evolutionApiBaileys7',typeVersion:1,position:[200,0],credentials:{evolutionApi:{id:credentials[0].id,name:credentials[0].name}},parameters:{resource:'messages-api',operation:'send-reaction',instanceName:'fixture-instance',settingsTemplateId:'fixture-template',remoteJid:'15551234567@s.whatsapp.net',messageId:'synthetic-message',fromMe:false,reaction}}
+{id:'reaction',name:'Send Reaction',type:'CUSTOM.evolutionApiBaileys7',typeVersion:1,position:[200,0],credentials:{evolutionApi:{id:credentials[0].id,name:credentials[0].name}},parameters:{resource:'messages-api',operation:'send-reaction',instanceName:'fixture-instance',remoteJid:'15551234567@s.whatsapp.net',messageId:'synthetic-message',fromMe:false,reaction}}
 ],connections:{'Manual Trigger':{main:[[{node:'Send Reaction',type:'main',index:0}]]}}}));
 try{
  console.log('N8N_VERSION',(await cli('--version')).trim());
@@ -37,6 +37,6 @@ try{
  await cli('import:credentials','--input='+credPath);await cli('import:workflow','--input='+wfPath);
  for(const w of workflows) await cli('execute','--id='+w.id);
  assert.equal(requests.length,cases.length);
- for(const [i,r] of requests.entries()) {assert.equal(r.method,'POST');assert.equal(r.path,'/message/sendReaction/fixture-instance');assert.equal(r.keyMatches,true);assert.equal(r.body.reaction,cases[i][2]);assert.equal(r.body.settingsTemplateId,'fixture-template');assert.deepEqual(r.body.key,{remoteJid:'15551234567@s.whatsapp.net',fromMe:false,id:'synthetic-message'});}
+ for(const [i,r] of requests.entries()) {assert.equal(r.method,'POST');assert.equal(r.path,'/message/sendReaction/fixture-instance');assert.equal(r.keyMatches,true);assert.equal(r.body.reaction,cases[i][2]);assert.equal(Object.hasOwn(r.body,'settingsTemplateId'),false);assert.deepEqual(r.body.key,{remoteJid:'15551234567@s.whatsapp.net',fromMe:false,id:'synthetic-message'});}
  console.log('REACTION_RUNTIME_PASS: compiled selector, saved arbitrary emoji, expression, exact HTTP payload');
 }catch(e){console.error(e.message,e.stdout,e.stderr);process.exitCode=1}finally{await new Promise(resolve=>server.close(resolve));await rm(temp,{recursive:true,force:true})}
