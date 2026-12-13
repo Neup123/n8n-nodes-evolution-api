@@ -1,0 +1,101 @@
+{
+  "revision": "a7c88c7a8acf041b6df62924abbb9a91f511fb4e",
+  "run": {
+    "id": 49145114392,
+    "name": "Pull request checks",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 1,
+    "jobs_url": "https://api.github.com/repos/Neup123/n8n-nodes-evolution-api/actions/runs/49145114392/jobs",
+    "logs_url": "https://api.github.com/repos/Neup123/n8n-nodes-evolution-api/actions/runs/49145114392/logs",
+    "workflow_id": 452552846
+  },
+  "jobs": [
+    {
+      "id": 151178856339,
+      "name": "checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49145114392,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Node.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Enable pnpm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Audit Baileys contract",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Audit archive contract",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Set up Node.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Source and contract checks only; no live Evolution or n8n editor",
+    "No publication or production changes"
+  ]
+}
