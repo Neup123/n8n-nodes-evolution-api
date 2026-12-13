@@ -1,0 +1,9 @@
+{
+  "revision": "cab01f81abc2b3ce009d8650b3429d8975385102",
+  "deployment": "r0dudbvtdkm6hw2atwnc5csv",
+  "log": "> n8n-nodes-evolution-api-en@4.4.1 audit:archive /work\n> node scripts/audit-archive-node.mjs\n\nAudited 20 n8n archive operations successfully.\nCLI_OK --version\nN8N_VERSION 2.10.4\nCLI_OK import:credentials\nCLI_OK import:workflow\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nREACTION_RUNTIME_PASS: compiled selector, saved arbitrary emoji, expression, exact HTTP payload\nREACTION_RUNTIME_EXIT=0",
+  "firstFailure": "Initial fixture expected a settingsTemplateId on a route that does not support it; corrected expectation, no server or UI behavior changed.",
+  "limits": [
+    "Compiled n8n native options schema and real n8n workflow execution; not editor browser click or real WhatsApp delivery."
+  ]
+}
