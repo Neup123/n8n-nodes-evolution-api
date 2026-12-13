@@ -1,0 +1,16 @@
+{
+  "source": "92fadf19839cabad5ac7e04dea6a49c7611d48e9",
+  "serverSource": "e61dfa6",
+  "deployment": "t4wltb2kbydnuuya6flw42j5",
+  "n8n": "2.10.4",
+  "build": "pass",
+  "lint": "pass",
+  "auditBaileys": "pass",
+  "auditArchive": "pass",
+  "runtime": {
+    "workflows": 15,
+    "exit": 0,
+    "result": "N8N_RUNTIME_PASS: 15 isolated workflows, exact HTTP request contracts, force-live, alternate credentials and opaque catalog cursors"
+  },
+  "scope": "Synthetic loopback HTTP server, temporary SQLite, no production workflows, credentials or live WhatsApp."
+}
