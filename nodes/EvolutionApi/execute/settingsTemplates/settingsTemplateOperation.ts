@@ -24,9 +24,10 @@ export async function settingsTemplateOperation(ef: IExecuteFunctions) {
 		const rawSettings = () => ef.getNodeParameter('templateSettings', 0, '') as string;
 		const scope = () => ef.getNodeParameter('templateScope', 0, 'instance') as string;
 		const target = () => ef.getNodeParameter('templateTarget', 0, '') as string;
-		const targetBody = () => {
-			const jid = target();
-			return jid ? { target: jid } : {};
+		const bindingBody = () => {
+			const bindingScope = scope();
+			const jid = bindingScope === 'group' || bindingScope === 'contact' ? target() : '';
+			return { scope: bindingScope, ...(jid ? { target: jid } : {}) };
 		};
 		const routes: Record<
 			string,
@@ -64,7 +65,7 @@ export async function settingsTemplateOperation(ef: IExecuteFunctions) {
 			assign: () => ({
 				method: 'POST',
 				uri: `/settings-template/assign/${instanceName()}`,
-				body: { templateId: templateId(), scope: scope(), ...targetBody() },
+				body: { templateId: templateId(), ...bindingBody() },
 			}),
 			unassign: () => ({
 				method: 'DELETE',
