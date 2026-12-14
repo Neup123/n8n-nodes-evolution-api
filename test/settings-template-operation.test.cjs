@@ -27,7 +27,7 @@ const visible = {
 };
 function fixture(operation, params) {
   const reads = [], requests = [];
-  const allowed = new Set(['operation', 'live', ...(visible[operation] || [])]);
+  const allowed = new Set(['operation', 'live', ...(Object.hasOwn(visible, operation) ? visible[operation] : [])]);
   if (['assign', 'unassign'].includes(operation) && ['group','contact'].includes(params.templateScope)) allowed.add('templateTarget');
   const ef = {
     getNodeParameter(key, _index, fallback) {
