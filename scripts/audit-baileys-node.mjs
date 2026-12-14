@@ -145,7 +145,7 @@ console.log('Candidate GIF video request fixtures passed.');
 
 /* Exact generated stable method set; newly optional fields remain opt-in for saved RC14 workflows. */
 const candidateManifest = JSON.parse(await readFile(new URL('../docs/baileys/contract-version.json', import.meta.url), 'utf8'));
-assert.equal(candidateManifest.baileys, '7.2.1');
+assert.equal(candidateManifest.baileys, '7.2.2');
 assert.deepEqual(Object.keys(BAILEYS_METHOD_METADATA).sort(), candidateManifest.methods);
 async function invokeFixture(resource, operation, parameters) {
 	const saved = { resource, operation, instanceName: 'test-instance', ...parameters };
@@ -180,7 +180,7 @@ assert.deepEqual((await invokeFixture('baileys-business','getCatalog',{baileys_g
 const collections = await invokeFixture('baileys-business','getCollections',{baileys_getCollections_jid:'123456789@lid',baileys_getCollections_limit:20});
 assert.deepEqual(collections,{jid:'123456789@lid',limit:20});
 const participantResult = {method:'groupParticipantsUpdate',result:[{status:'200',jid:'123456789@lid',phoneNumber:'15551234567@s.whatsapp.net',content:{tag:'participant',attrs:{}}},{status:'403',jid:'987654321@lid',content:{tag:'participant',attrs:{}}}]};
-const participantSaved = {resource:'baileys-groups',operation:'groupParticipantsUpdate',instanceName:'test-instance',baileys_groupParticipantsUpdate_jid:'120363000000000000@g.us',baileys_groupParticipantsUpdate_participants:['123456789@lid','987654321@lid'],baileys_groupParticipantsUpdate_action:'add'};
+const participantSaved = {resource:'baileys-groups',operation:'groupParticipantsUpdate',instanceName:'test-instance',baileys_groupParticipantsUpdate_jid:'120363000000000000@g.us',baileys_groupParticipantsUpdate_participants:['15551234567@s.whatsapp.net','987654321@lid'],baileys_groupParticipantsUpdate_action:'remove'};
 const result = await executeBaileysMethod({
   getNode:()=>({name:'Audit',type:'CUSTOM.evolutionApiBaileys7',typeVersion:1,position:[0,0],parameters:participantSaved}),
   getNodeParameter:(name,_item,fallback)=>participantSaved[name]??fallback,
@@ -188,7 +188,9 @@ const result = await executeBaileysMethod({
   helpers:{request:async(options)=>{request=options;return participantResult;}},
 });
 assert.deepEqual(result.json.data,participantResult);
-assert.deepEqual(request.body.participants,['123456789@lid','987654321@lid']);
+assert.deepEqual(request.body, {jid:'120363000000000000@g.us',participants:['15551234567@s.whatsapp.net','987654321@lid'],action:'remove'});
+assert.equal(request.uri, 'https://evolution.example/baileys/groups/groupParticipantsUpdate/test-instance');
+assert.equal(request.method, 'POST');
 assert.equal(BAILEYS_METHOD_METADATA.groupParticipantsUpdate.response.items.properties.phoneNumber.type,'string');
 assert(!BAILEYS_METHOD_METADATA.groupParticipantsUpdate.response.items.required.includes('phoneNumber'));
 console.log('7.2.1 opaque cursor and optional participant PN fixtures passed.');
@@ -219,3 +221,20 @@ deleteResponse = { status: 'PENDING' };
 assert.equal((await executeDelete('120363000000000000@g.us')).json.success, false);
 assert.equal(deleteRequests.length, 5, 'Pending is not success and must not retry');
 console.log('Modern/legacy group, PN/LID and pending deletion fixtures passed.');
+
+/* Exact legacy participant removal request, including full authoritative LID. */
+const { updateParticipants } = require('../dist/nodes/EvolutionApi/execute/groups/updateParticipants.js');
+const legacyParams = {instanceName:'test-instance',groupJid:'120363000000000000@g.us',action:'remove',participants:'15551234567@s.whatsapp.net, 987654321@lid'};
+const legacyRemove = await updateParticipants({
+  getNode:()=>({name:'Audit',type:'CUSTOM.evolutionApiBaileys7',typeVersion:1,position:[0,0],parameters:legacyParams}),
+  getNodeParameter:(name,_item,fallback)=>legacyParams[name]??fallback,
+  getCredentials:async()=>({'server-url':'https://evolution.example',apikey:'fixture-key'}),
+  continueOnFail:()=>false,
+  helpers:{request:async(options)=>{request=options;return {updateParticipants:participantResult.result};}},
+});
+assert.equal(request.uri,'https://evolution.example/group/updateParticipant/test-instance?groupJid=120363000000000000@g.us');
+assert.deepEqual(request.body,{action:'remove',participants:['15551234567@s.whatsapp.net','987654321@lid']});
+assert.deepEqual(legacyRemove.json.data.updateParticipants,participantResult.result);
+const stickerSound = {sticker:{$base64:'Zml4dHVyZQ=='},sound:{$base64:'Zml4dHVyZQ=='}};
+assert.deepEqual((await invokeFixture('baileys-messages','sendMessage',{baileys_sendMessage_jid:'15551234567@s.whatsapp.net',baileys_sendMessage_content:JSON.stringify(stickerSound)})).content,stickerSound);
+console.log('Baileys 7.2.2 typed/legacy remove, response errors and optional sticker sound contract passed.');

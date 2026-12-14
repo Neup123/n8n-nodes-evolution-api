@@ -119,13 +119,15 @@ try {
     publication('FixtureAlbum0001', album, parent.id),
     publication('FixtureAlbum0002', child, 'album-child-fixture'),
     publication('FixturePoll00001', imagePoll, 'image-poll-fixture'),
+    nativeWorkflow('FixtureRemove001','baileys-groups','groupParticipantsUpdate',{baileys_groupParticipantsUpdate_jid:groupJid,baileys_groupParticipantsUpdate_participants:mixed,baileys_groupParticipantsUpdate_action:'remove'}),
+    nativeWorkflow('FixtureRemove002','groups-api','update-participants',{groupJid,participants:mixed.join(', '),action:'remove'}),
   );
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 20);
+  assert.equal(requests.length, 22);
   for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
@@ -177,7 +179,13 @@ try {
     assert.equal(requests[index].path, '/baileys/messages/sendMessage/fixture-instance');
     assert.deepEqual(requests[index].body, { jid: groupJid, content, options: { messageId } });
   }
-  console.log('N8N_RUNTIME_PASS: 20 isolated workflows, including PN/LID moderation, linked album and image-poll request contracts');
+  assert.equal(requests[20].path, '/baileys/groups/groupParticipantsUpdate/fixture-instance');
+  assert.deepEqual(requests[20].body, {jid:groupJid,participants:mixed,action:'remove'});
+  assert.equal(requests[21].path, '/group/updateParticipant/fixture-instance?groupJid='+groupJid);
+  assert.deepEqual(requests[21].body, {participants:mixed,action:'remove'});
+  assert.equal(requests[20].method,'POST');
+  assert.equal(requests[21].method,'POST');
+  console.log('N8N_RUNTIME_PASS: 22 isolated workflows, including typed and legacy PN/LID removal, linked album and image-poll request contracts');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.4.2 - 2026-12-14
+
+- Synchronize generated metadata with Evolution 5.6.1 / Baileys 7.2.2 while preserving the existing 135 method allowlist and saved operation parameters.
+- Verify full PN/LID removal requests through both group routes and preserve individual provider outcomes. Optional sticker sound is retained in the typed JSON payload.
+- Prevent automatic movement of the GHCR latest tag; explicit manual promotion remains available.
+- Existing n8n installation and workflows need no migration for this metadata update.
+
 ## 4.3.0 - 2026-09-21
 
 - Added guided create, edit, duplicate, delete, list, assign, and unassign operations for shared settings templates.
