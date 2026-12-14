@@ -30,6 +30,8 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Build
         run: pnpm build
+      - name: Settings template route regression
+        run: node --test test/settings-template-operation.test.cjs
       - name: Lint
         run: pnpm lint
       - name: Audit Baileys contract
@@ -38,7 +40,7 @@ jobs:
         run: pnpm audit:archive
 
   isolated-n8n-runtime:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'upgrade/baileys-722-contract'
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'upgrade/baileys-722-contract' || github.head_ref == 'fix/settings-template-lazy-route')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -52,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm --network none --entrypoint node n8n-evolution-contract:fixture /opt/test-n8n-candidate-runtime.mjs | tee n8n-runtime.log
-          grep -F 'N8N_RUNTIME_PASS: 22 isolated workflows' n8n-runtime.log
+          grep -F 'N8N_RUNTIME_PASS: 26 isolated workflows' n8n-runtime.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
