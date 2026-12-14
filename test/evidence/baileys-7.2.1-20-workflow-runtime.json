@@ -1,0 +1,20 @@
+{
+  "commit": "e8e3ea9f172f4287faa328050bb8d15902c445aa",
+  "serverContractBlob": "bf7d755ed09390f09ac11be4235cd7639b73dfae",
+  "deployment": "o7xb8nh8ohi25aaya26vm12v",
+  "n8n": "2.10.4",
+  "workflows": 20,
+  "terminal": "N8N_RUNTIME_EXIT=0",
+  "newCases": [
+    "mixed PN/LID modify",
+    "LID-only join approval",
+    "album parent with stable ID",
+    "binary child with original parent key",
+    "image poll with explicit hashes"
+  ],
+  "limitations": [
+    "Synthetic loopback HTTP endpoint, no real Evolution or WhatsApp",
+    "No publication or production"
+  ],
+  "log": "> n8n-nodes-evolution-api-en@4.4.1 audit:archive /work\n> node scripts/audit-archive-node.mjs\n\nAudited 20 n8n archive operations successfully.\nCLI_OK --version\nN8N_VERSION 2.10.4\nCLI_OK import:credentials\nCLI_OK import:workflow\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nN8N_RUNTIME_PASS: 20 isolated workflows, including PN/LID moderation, linked album and image-poll request contracts\nN8N_RUNTIME_EXIT=0"
+}
