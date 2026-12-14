@@ -1,0 +1,11 @@
+{
+  "commit": "958b261108225a7e63670fea228d4aa12eee1c99",
+  "deployment": "uyggmdufmxlty9myuhmkoeka",
+  "serverMetadataBlob": "f8842e9a83138ab8ded30ea4f6521b63ecfe85a2",
+  "nodeMetadataBlob": "f8842e9a83138ab8ded30ea4f6521b63ecfe85a2",
+  "n8n": "2.10.4",
+  "workflows": 20,
+  "terminal": "N8N_RUNTIME_EXIT=0",
+  "scope": "Mock loopback HTTP request contract, no real WhatsApp",
+  "log": "> n8n-nodes-evolution-api-en@4.4.1 audit:archive /work\n> node scripts/audit-archive-node.mjs\n\nAudited 20 n8n archive operations successfully.\nCLI_OK --version\nN8N_VERSION 2.10.4\nCLI_OK import:credentials\nCLI_OK import:workflow\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nN8N_RUNTIME_PASS: 20 isolated workflows, including PN/LID moderation, linked album and image-poll request contracts\nN8N_RUNTIME_EXIT=0"
+}
