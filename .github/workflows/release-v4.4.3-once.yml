@@ -1,0 +1,45 @@
+name: Release verified n8n 4.4.3
+on:
+  push:
+    branches: ['release/v4.4.3']
+permissions:
+  contents: write
+concurrency:
+  group: release-n8n-v4.4.3
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE: c9ef769d0e5d780bc1c87549f677d510367af069
+      TAG: v4.4.3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: c9ef769d0e5d780bc1c87549f677d510367af069
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify source and build package
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git merge-base --is-ancestor "$SOURCE" origin/main
+          test "v$(node -p "require('./package.json').version")" = "$TAG"
+          corepack enable
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build
+          node --test test/settings-template-operation.test.cjs
+          pnpm pack --pack-destination release
+          test -f release/n8n-nodes-evolution-api-en-4.4.3.tgz
+      - name: Publish exact release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            test "$(git rev-list -n1 "$TAG")" = "$SOURCE"
+          fi
+          gh release create "$TAG" release/n8n-nodes-evolution-api-en-4.4.3.tgz --target "$SOURCE" --title "$TAG" --notes "Settings-template lazy route fix; 15 compiled checks and 26 isolated workflows passed on n8n 2.10.4. Baileys 7.2.2 contract unchanged. No automatic production rollout or latest image promotion."
+          gh release view "$TAG" --json tagName,assets,url
