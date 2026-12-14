@@ -122,12 +122,18 @@ try {
     nativeWorkflow('FixtureRemove001','baileys-groups','groupParticipantsUpdate',{baileys_groupParticipantsUpdate_jid:groupJid,baileys_groupParticipantsUpdate_participants:mixed,baileys_groupParticipantsUpdate_action:'remove'}),
     nativeWorkflow('FixtureRemove002','groups-api','update-participants',{groupJid,participants:mixed.join(', '),action:'remove'}),
   );
+  workflows.push(
+    nativeWorkflow('FixtureTplList01','settings-templates-api','list',{}),
+    nativeWorkflow('FixtureTplList02','settings-templates-api','list',{templateSettings:'stale-invalid-json'}),
+    nativeWorkflow('FixtureTplEdit01','settings-templates-api','edit',{templateId:'fixture-template'}),
+    nativeWorkflow('FixtureTplCreate','settings-templates-api','create',{templateName:'fixture-new',templateSettings:'{"localReadTtlSeconds":30}'}),
+  );
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 22);
+  assert.equal(requests.length, 26);
   for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
@@ -185,7 +191,18 @@ try {
   assert.deepEqual(requests[21].body, {participants:mixed,action:'remove'});
   assert.equal(requests[20].method,'POST');
   assert.equal(requests[21].method,'POST');
-  console.log('N8N_RUNTIME_PASS: 22 isolated workflows, including typed and legacy PN/LID removal, linked album and image-poll request contracts');
+  for (const index of [22,23]) {
+    assert.equal(requests[index].method,'GET');
+    assert.equal(requests[index].path,'/settings-template/list');
+    assert.deepEqual(requests[index].body,{});
+  }
+  assert.equal(requests[24].method,'POST');
+  assert.equal(requests[24].path,'/settings-template/edit');
+  assert.deepEqual(requests[24].body,{templateId:'fixture-template'});
+  assert.equal(requests[25].method,'POST');
+  assert.equal(requests[25].path,'/settings-template/create');
+  assert.deepEqual(requests[25].body,{name:'fixture-new',settings:{localReadTtlSeconds:30}});
+  console.log('N8N_RUNTIME_PASS: 26 isolated workflows, including typed and legacy PN/LID removal, linked media and settings template routes');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });
