@@ -17,7 +17,7 @@ export async function deleteMessage(ef: IExecuteFunctions) {
 		const deleteMedia = ef.getNodeParameter('deleteMedia', 0, true) as boolean;
 
 		const validRemoteJid =
-			/^(?:\d+@(?:s\.whatsapp\.net|lid)|\d+-\d+@g\.us|status@broadcast|[^@\s]+@broadcast)$/.test(
+			/^(?:\d+@(?:s\.whatsapp\.net|lid)|\d+(?:-\d+)?@g\.us|status@broadcast|[^@\s]+@broadcast)$/.test(
 				remoteJid,
 			);
 		if (!validRemoteJid) {
