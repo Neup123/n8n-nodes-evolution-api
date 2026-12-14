@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.4.3 - 2026-12-14
+
+- Fix settings-template operations resolving hidden parameters from unrelated routes. List/bindings and edit without replacement settings no longer parse unrelated JSON.
+- Omit stale target values for instance-level bindings; preserve PN/LID and existing API contracts.
+- Extend compiled route tests and isolated n8n 2.10.4 workflow checks.
+
 ## 4.4.2 - 2026-12-14
 
 - Synchronize generated metadata with Evolution 5.6.1 / Baileys 7.2.2 while preserving the existing 135 method allowlist and saved operation parameters.
