@@ -98,12 +98,34 @@ try {
     nativeWorkflow('FixtureCollect01','baileys-business','getCollections',{baileys_getCollections_jid:'123456789@lid',baileys_getCollections_limit:20}),
     nativeWorkflow('FixtureGroup0003','baileys-groups','groupParticipantsUpdate',{baileys_groupParticipantsUpdate_jid:'120363000000000000@g.us',baileys_groupParticipantsUpdate_participants:['123456789@lid','987654321@lid'],baileys_groupParticipantsUpdate_action:'add'}),
   );
+  const groupJid = '120363000000000000@g.us';
+  const mixed = ['15551234567@s.whatsapp.net', '987654321@lid'];
+  const parent = { id: 'album-parent-fixture', remoteJid: groupJid, fromMe: true };
+  const album = { album: { expectedImageCount: 2 } };
+  const child = { image: { $base64: 'Zml4dHVyZQ==' }, association: { type: 'MEDIA_ALBUM', parent } };
+  const imagePoll = { poll: { name: 'Synthetic poll', values: ['A', 'B'], selectableCount: 1, contentType: 'IMAGE',
+    optionImageHashes: [{ $base64: Buffer.alloc(32, 1).toString('base64') }, { $base64: Buffer.alloc(32, 2).toString('base64') }] } };
+  const publication = (id, content, messageId) => nativeWorkflow(id, 'baileys-messages', 'sendMessage', {
+    baileys_sendMessage_jid: groupJid, baileys_sendMessage_content: JSON.stringify(content),
+    baileys_sendMessage_options: JSON.stringify({ messageId }),
+  });
+  workflows.push(
+    nativeWorkflow('FixtureGroup0004', 'baileys-groups', 'groupParticipantsUpdate', {
+      baileys_groupParticipantsUpdate_jid: groupJid, baileys_groupParticipantsUpdate_participants: mixed, baileys_groupParticipantsUpdate_action: 'modify',
+    }),
+    nativeWorkflow('FixtureApprove01', 'baileys-groups', 'groupRequestParticipantsUpdate', {
+      baileys_groupRequestParticipantsUpdate_jid: groupJid, baileys_groupRequestParticipantsUpdate_participants: ['987654321@lid'], baileys_groupRequestParticipantsUpdate_action: 'approve',
+    }),
+    publication('FixtureAlbum0001', album, parent.id),
+    publication('FixtureAlbum0002', child, 'album-child-fixture'),
+    publication('FixturePoll00001', imagePoll, 'image-poll-fixture'),
+  );
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 15);
+  assert.equal(requests.length, 20);
   for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
@@ -147,7 +169,15 @@ try {
   assert.equal(requests[14].path,'/baileys/groups/groupParticipantsUpdate/fixture-instance');
   assert.deepEqual(requests[14].body,{jid:'120363000000000000@g.us',participants:['123456789@lid','987654321@lid'],action:'add'});
   assert.ok(requests.slice(11).every(r=>r.keyMatches));
-  console.log('N8N_RUNTIME_PASS: 15 isolated workflows, exact HTTP request contracts, force-live, alternate credentials and opaque catalog cursors');
+  assert.equal(requests[15].path, '/baileys/groups/groupParticipantsUpdate/fixture-instance');
+  assert.deepEqual(requests[15].body, { jid: groupJid, participants: mixed, action: 'modify' });
+  assert.equal(requests[16].path, '/baileys/groups/groupRequestParticipantsUpdate/fixture-instance');
+  assert.deepEqual(requests[16].body, { jid: groupJid, participants: ['987654321@lid'], action: 'approve' });
+  for (const [index, content, messageId] of [[17, album, parent.id], [18, child, 'album-child-fixture'], [19, imagePoll, 'image-poll-fixture']]) {
+    assert.equal(requests[index].path, '/baileys/messages/sendMessage/fixture-instance');
+    assert.deepEqual(requests[index].body, { jid: groupJid, content, options: { messageId } });
+  }
+  console.log('N8N_RUNTIME_PASS: 20 isolated workflows, including PN/LID moderation, linked album and image-poll request contracts');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });
