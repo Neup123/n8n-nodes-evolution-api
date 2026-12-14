@@ -192,3 +192,30 @@ assert.deepEqual(request.body.participants,['123456789@lid','987654321@lid']);
 assert.equal(BAILEYS_METHOD_METADATA.groupParticipantsUpdate.response.items.properties.phoneNumber.type,'string');
 assert(!BAILEYS_METHOD_METADATA.groupParticipantsUpdate.response.items.required.includes('phoneNumber'));
 console.log('7.2.1 opaque cursor and optional participant PN fixtures passed.');
+
+/* #22: the legacy delete executor must accept the same modern group identifiers as the server. */
+const { deleteMessage } = require('../dist/nodes/EvolutionApi/execute/chat/deleteMessage.js');
+const deleteRequests = [];
+let deleteResponse = { deletion: { scope: 'EVERYONE', serverAcknowledged: true, status: 'SERVER_ACK' } };
+const executeDelete = (remoteJid) => {
+  const saved = { instanceName: 'fixture', remoteJid, messageId: 'message', participant: '123456789@lid', participantAlt: '15551234567@s.whatsapp.net' };
+  return deleteMessage({
+    getNode: () => ({ name: 'Audit', type: 'CUSTOM.evolutionApiBaileys7', typeVersion: 1, position: [0, 0], parameters: saved }),
+    getNodeParameter: (name, _item, fallback) => saved[name] ?? fallback,
+    getCredentials: async () => ({ 'server-url': 'https://example.invalid', apikey: 'fixture' }),
+    continueOnFail: () => true,
+    helpers: { request: async (options) => { deleteRequests.push(options); return deleteResponse; } },
+  });
+};
+for (const jid of ['120363000000000000@g.us', '123456-123456@g.us', '15551234567@s.whatsapp.net', '123456789@lid']) {
+  assert.equal((await executeDelete(jid)).json.success, true);
+  assert.equal(deleteRequests.at(-1).body.remoteJid, jid);
+  assert.equal(deleteRequests.at(-1).uri, 'https://example.invalid/chat/deleteMessageForEveryone/fixture');
+  assert.equal(deleteRequests.at(-1).method, 'DELETE');
+}
+assert.equal((await executeDelete('123abc@g.us')).json.success, false);
+assert.equal(deleteRequests.length, 4, 'Invalid chat must not send HTTP');
+deleteResponse = { status: 'PENDING' };
+assert.equal((await executeDelete('120363000000000000@g.us')).json.success, false);
+assert.equal(deleteRequests.length, 5, 'Pending is not success and must not retry');
+console.log('Modern/legacy group, PN/LID and pending deletion fixtures passed.');
