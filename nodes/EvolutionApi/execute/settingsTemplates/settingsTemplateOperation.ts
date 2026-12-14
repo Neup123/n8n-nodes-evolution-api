@@ -70,7 +70,7 @@ export async function settingsTemplateOperation(ef: IExecuteFunctions) {
 			unassign: () => ({
 				method: 'DELETE',
 				uri: `/settings-template/unassign/${instanceName()}`,
-				body: { scope: scope(), ...targetBody() },
+				body: bindingBody(),
 			}),
 			bindings: () => ({ method: 'GET', uri: `/settings-template/bindings/${instanceName()}` }),
 		};
