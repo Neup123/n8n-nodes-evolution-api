@@ -1,0 +1,12 @@
+{
+  "revision": "7d6d020f6e6e7bf8dbf9dc9bdf32e0cca349081e",
+  "serverRevision": "9481e80ca242325a064740ce2e2582df9c3e0b81",
+  "metadataBlob": "00536f08b3deb9118b17a6a3029f44f0bc88f293",
+  "manifestBlob": "d15167b6982eab49b5586711e6af9e80aa0e1a4c",
+  "deployment": "vc0pbi549tsurd11gdesacqy",
+  "log": "> n8n-nodes-evolution-api-en@4.4.1 audit:archive /work\n> node scripts/audit-archive-node.mjs\n\nAudited 20 n8n archive operations successfully.\nCLI_OK --version\nN8N_VERSION 2.10.4\nCLI_OK import:credentials\nCLI_OK import:workflow\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nCLI_OK execute\nN8N_RUNTIME_PASS: 11 isolated workflows, exact HTTP request contracts, force-live and alternate credentials\nN8N_RUNTIME_EXIT=0",
+  "limits": [
+    "Actual n8n 2.10.4 with isolated loopback mock; not a connected Evolution/WhatsApp account",
+    "Only public verified stable fields; dedicated opt-in native features deferred pending server acceptance"
+  ]
+}

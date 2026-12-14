@@ -1,7 +1,7 @@
 import { IExecuteFunctions, IHttpRequestMethods, IRequestOptions, NodeOperationError } from 'n8n-workflow';
 
 import { BAILEYS_METHOD_METADATA } from '../../properties/baileys.metadata';
-import { baileysParameterFieldName } from '../../properties/baileys.fields';
+import { baileysParameterFieldName, isStableExplicitField } from '../../properties/baileys.fields';
 import { evolutionRequest } from '../evolutionRequest';
 
 type MethodName = keyof typeof BAILEYS_METHOD_METADATA;
@@ -56,19 +56,24 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 	for (const parameter of definition.parameters) {
 		const fieldName = baileysParameterFieldName(method, parameter.name);
 		const schema = parameter.schema as { type?: string; items?: { type?: string }; enum?: readonly unknown[] };
-		const value = ef.getNodeParameter(fieldName, 0, schema.enum?.[0]);
+		const explicit = isStableExplicitField(fieldName);
+		if (explicit && !Object.prototype.hasOwnProperty.call(savedParameters, fieldName)) continue;
+		const value = ef.getNodeParameter(fieldName, 0, explicit ? undefined : schema.enum?.[0]);
 		if (isMissing(value)) {
 			if (parameter.required) {
 				throw new NodeOperationError(ef.getNode(), `${parameter.name} is required for ${method}.`);
 			}
 			continue;
 		}
-		body[parameter.name] =
+		const normalized =
 			schema.type === 'array' && schema.items?.type === 'string'
 				? normalizeStringArray(value)
 				: schema.type === 'object' || schema.type === 'array' || !schema.type
 				? parseJsonParameter(ef, parameter.name, value)
 				: value;
+		// An empty new options object has no effect; omit it for older servers.
+		if (explicit && normalized && typeof normalized === 'object' && !Array.isArray(normalized) && Object.keys(normalized).length === 0) continue;
+		body[parameter.name] = normalized;
 	}
 	if (live) body.live = true;
 

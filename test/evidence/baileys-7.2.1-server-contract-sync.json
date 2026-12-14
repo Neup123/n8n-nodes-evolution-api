@@ -1,0 +1,12 @@
+{
+  "serverCommit": "ec28dc6b77c8f283d0dbdc2b6134f8373275d69f",
+  "serverPR": 117,
+  "baileys": "7.2.1",
+  "methodCount": 135,
+  "exactBlobs": {
+    "nodes/EvolutionApi/properties/baileys.metadata.ts": "bf7d755ed09390f09ac11be4235cd7639b73dfae",
+    "docs/baileys/contract-version.json": "63a6ccdd6d96e614d7b588eea2eed438d5dcfce3",
+    "docs/baileys/groups.md": "9dd4e490a90b95874e0e7a41b526560e5bbe4bd6"
+  },
+  "verification": "Git blob identity verified; n8n compile, audit and runtime execution pending. No production or real account."
+}

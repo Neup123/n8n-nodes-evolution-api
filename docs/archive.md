@@ -32,3 +32,7 @@ Policy resolution is general → entity type → account → specific JID, with 
 Purge is deliberately two nodes or two workflow steps. **Preview Purge** accepts at least one of `before`, `entityJid`, `groupJid`, or `eventTypes`, plus optional `mediaOnly`. Pass its exact `previewId` and `confirmationToken` to **Confirm Purge** before expiry. Never put Confirm Purge in an unattended polling workflow.
 
 The canonical field-by-field request and response schemas live in Evolution API's `docs/openapi.yaml` and human reference `docs/archive.md`. The canonical webhook bodies live in `docs/asyncapi.yaml`; archive capture happens in Evolution API before external webhook/queue delivery, so n8n is a reader and monitor rather than the archive owner.
+
+## Receipt evidence (Evolution 5.5.2 / Baileys 7.2.0 candidate)
+
+Keep the original message send timestamp separate from delivery/read/played timestamps. An HTTP success or `PENDING` response is not proof of delivery. Use Search Receipts for recipient-level events (including groups), and the message archive for original message evidence; do not overwrite the original send timestamp with a later receipt. Forward the normal Evolution API key and a separately scoped archive key. The local-first Baileys read override is opt-in (`live: true`); archive reads are independent of that override. Experimental native group history, status, linked media, newsletter publication and call modes are not exposed as dedicated verified n8n operations until their server activation gates pass.

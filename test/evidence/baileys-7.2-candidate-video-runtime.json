@@ -1,0 +1,35 @@
+{
+  "testedCommit": "d0d2da17ca2bca5494e563e93d40e46ea5386877",
+  "testedInitialCommit": "24cb755c2dfbc406ea768a11074a9003f6671855",
+  "date": "2026-12-11",
+  "initial": {
+    "coolifyApplication": "ybiu2pxone8fnkrlf97ethsx",
+    "deployment": "gky3m7ihyiqqtpogsfb5ljol",
+    "node": "v22.24.0",
+    "build": 0,
+    "lint": 1,
+    "baileysAudit": 0,
+    "archiveAudit": 0,
+    "lintFailure": "Alphabetize video Options collection; corrected at 0e352c206c481005d18f37ea50b6e94bb030742b"
+  },
+  "final": {
+    "coolifyApplication": "pgfdlzkyx0ej5xqesznk2epq",
+    "deployment": "kzu9cbuu3vajdqx6sygmk8nb",
+    "deploymentStatus": "finished",
+    "buildGates": "Dockerfile compile stage uses && chaining: pnpm build, pnpm lint, pnpm audit:baileys, pnpm audit:archive; successful image build reached runtime stage.",
+    "n8n": "2.10.4",
+    "runtimeLog": [
+      "Audited 20 n8n archive operations successfully.",
+      "CLI_OK --version",
+      "N8N_VERSION 2.10.4",
+      "CLI_OK import:credentials",
+      "CLI_OK import:workflow",
+      "CLI_OK execute",
+      "CLI_OK execute",
+      "CLI_OK execute",
+      "N8N_RUNTIME_PASS: 3 isolated workflows, exact HTTP request contracts",
+      "N8N_RUNTIME_EXIT=0"
+    ]
+  },
+  "coverage": "Actual n8n custom extension loading and isolated SQLite import/execute of three video workflows against loopback HTTP mock; legacy omission, true/2, false/0, template and credential forwarding. No WhatsApp or production n8n. Not a real server/account/device test."
+}

@@ -1,0 +1,17 @@
+# Isolated test of the actual n8n worker version, not a production deployment.
+FROM node:22-bookworm AS compile
+WORKDIR /work
+COPY . .
+RUN corepack enable && pnpm install --frozen-lockfile --ignore-scripts
+RUN pnpm build && pnpm lint && pnpm audit:baileys && pnpm audit:archive > /tmp/fixture-audit.log
+FROM n8nio/n8n:2.10.4
+USER root
+RUN mkdir -p /opt/evolution-extension/node_modules
+COPY --from=compile /work/dist/ /opt/evolution-extension/
+COPY --from=compile /work/scripts/test-n8n-candidate-runtime.mjs /opt/test-n8n-candidate-runtime.mjs
+COPY --from=compile /tmp/fixture-audit.log /opt/fixture-audit.log
+RUN ln -s /usr/local/lib/node_modules/n8n/node_modules/n8n-workflow /opt/evolution-extension/node_modules/n8n-workflow && chown -R node:node /opt/evolution-extension
+USER node
+ENV N8N_CUSTOM_EXTENSIONS=/opt/evolution-extension
+ENTRYPOINT []
+CMD ["sh","-c","cat /opt/fixture-audit.log; node /opt/test-n8n-candidate-runtime.mjs; code=$?; echo N8N_RUNTIME_EXIT=$code; sleep 900; exit $code"]

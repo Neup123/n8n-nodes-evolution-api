@@ -22,6 +22,8 @@ export async function sendVideo(ef: IExecuteFunctions) {
 		// Additional options
 		const options = ef.getNodeParameter('options_message', 0, {}) as {
 			delay?: number;
+			gifPlayback?: boolean | string;
+			gifAttribution?: number | string;
 			quoted?: {
 				messageQuoted: {
 					messageId: string;
@@ -44,6 +46,20 @@ export async function sendVideo(ef: IExecuteFunctions) {
 			caption: caption || '',
 			fileName: fileName,
 		};
+
+		// Omit unselected options so pre-upgrade servers and saved workflows retain their original payload.
+		if (options.gifPlayback !== undefined) {
+			if (![true, false, 'true', 'false'].includes(options.gifPlayback)) {
+				throw new Error('GIF playback must be true or false');
+			}
+			body.gifPlayback = options.gifPlayback === true || options.gifPlayback === 'true';
+		}
+		if (options.gifAttribution !== undefined) {
+			if (![0, 1, 2, '0', '1', '2'].includes(options.gifAttribution)) {
+				throw new Error('GIF attribution must be 0, 1 or 2');
+			}
+			body.gifAttribution = Number(options.gifAttribution);
+		}
 
 		if (options.delay) {
 			body.delay = options.delay;

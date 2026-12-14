@@ -1,0 +1,10 @@
+{
+  "serverCommit": "97f2f89892765b578c4e1484653dce5f709dd9d7",
+  "serverPR": 117,
+  "sourceRollback": "v5.5.2",
+  "baileys": "7.2.0",
+  "methodCount": 135,
+  "generatedMetadataBlob": "00536f08b3deb9118b17a6a3029f44f0bc88f293",
+  "manifestBlob": "d15167b6982eab49b5586711e6af9e80aa0e1a4c",
+  "verification": "Exact identical server and node metadata blob, method and unsupported method arrays equal; synced manifest version from 5.5.7 to 5.5.2. Prior nine synthetic n8n workflows used identical metadata, but are not an end-to-end live server/device test."
+}

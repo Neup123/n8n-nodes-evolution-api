@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "409adacbb374f5787b9bd879af737296de426695",
+  "serverContractCommit": "bfad076045e26b1a35d983b1201cb51732c44241",
+  "serverMetadataBlob": "00536f08b3deb9118b17a6a3029f44f0bc88f293",
+  "coolifyApplication": "pgfdlzkyx0ej5xqesznk2epq",
+  "deployment": "7ftkei0derffgipoumefjvo9",
+  "deploymentStatus": "finished",
+  "buildGates": "The Dockerfile build cannot reach the runtime stage unless pnpm build, pnpm lint, pnpm audit:baileys and pnpm audit:archive all exit zero.",
+  "n8nVersion": "2.10.4",
+  "runtimeExit": 0,
+  "log": "N8N_RUNTIME_PASS: 9 isolated workflows, exact HTTP request contracts\nN8N_RUNTIME_EXIT=0",
+  "coverage": "Three video workflows plus legacy and explicit new parameter workflows for sendRetryRequest, sendReceipt, groupCreate; exact HTTP path, credentials, omission/default and zero-value semantics. Loopback-only mock, temporary SQLite, no production or live WhatsApp."
+}

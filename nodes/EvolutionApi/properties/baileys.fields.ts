@@ -18,6 +18,18 @@ export function baileysParameterFieldName(method: string, parameter: string) {
 	return `baileys_${method}_${parameter}`;
 }
 
+// Newly introduced optional fields must never be injected into a saved RC14 workflow.
+const stableExplicitFields = new Set([
+	baileysParameterFieldName('sendRetryRequest', 'statusSessionMode'),
+	baileysParameterFieldName('sendRetryRequest', 'decodedStatusKind'),
+	baileysParameterFieldName('sendReceipt', 'receiptClass'),
+	baileysParameterFieldName('groupCreate', 'options'),
+]);
+
+export function isStableExplicitField(fieldName: string) {
+	return stableExplicitFields.has(fieldName);
+}
+
 function titleCase(value: string) {
 	return value
 		.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
@@ -41,7 +53,7 @@ const parameterLabels: Record<string, string> = {
 function parameterDescription(method: string, parameter: ParameterDefinition) {
 	const name = parameter.name;
 	if (method === 'getCatalog' && name === 'options')
-		return 'Enter JSON with optional jid (business owner @s.whatsapp.net), limit, and cursor. Omit jid to query the connected account catalog.';
+		return 'Enter JSON with optional jid (business owner PN or LID), limit, and opaque cursor. Omit jid to query the connected account catalog.';
 	if (method === 'fetchPrivacySettings' && name === 'force')
 		return 'Whether to bypass Baileys in-memory privacy state. Leave disabled for normal behavior.';
 	if (method === 'groupFetchAllParticipating' && name === 'includeParticipants')
@@ -87,6 +99,7 @@ function parameterLabel(method: string, name: string) {
 }
 
 function parameterField(method: string, parameter: ParameterDefinition): INodeProperties {
+	const explicit = isStableExplicitField(baileysParameterFieldName(method, parameter.name));
 	const common = {
 		displayName: parameterLabel(method, parameter.name),
 		name: baileysParameterFieldName(method, parameter.name),
@@ -108,8 +121,11 @@ function parameterField(method: string, parameter: ParameterDefinition): INodePr
 		return {
 			...common,
 			type: 'options',
-			options: parameter.schema.enum.map((value) => ({ name: String(value), value })),
-			default: parameter.schema.enum[0],
+			options: [
+				...(explicit ? [{ name: 'Use Server Default', value: '' }] : []),
+				...parameter.schema.enum.map((value) => ({ name: String(value), value })),
+			],
+			default: explicit ? '' : parameter.schema.enum[0],
 		};
 	}
 

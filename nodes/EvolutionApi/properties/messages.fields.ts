@@ -419,32 +419,23 @@ export const messagesFields: INodeProperties[] = [
 				description: 'Enter how many milliseconds of delay the message will have before being sent',
 			},
 			{
-				displayName: 'Reply Message',
-				name: 'quoted',
-				type: 'fixedCollection',
-				typeOptions: {
-					multipleValues: false,
-				},
-				default: {
-					messageQuoted: {
-						messageId: '',
-					},
-				},
+				displayName: 'GIF Attribution',
+				name: 'gifAttribution',
+				type: 'options',
 				options: [
-					{
-						name: 'messageQuoted',
-						displayName: 'Message',
-						values: [
-							{
-								displayName: 'Message ID',
-								name: 'messageId',
-								type: 'string',
-								default: '',
-								description: 'ID of the message that will be replied to',
-							},
-						],
-					},
+					{ name: 'None', value: 0 },
+					{ name: 'GIPHY', value: 1 },
+					{ name: 'TENOR', value: 2 },
 				],
+				default: 0,
+				description: 'GIF provider attribution (requires the upgraded Evolution API)',
+			},
+			{
+				displayName: 'GIF Playback',
+				name: 'gifPlayback',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to loop a compatible video as a GIF (requires the upgraded Evolution API)',
 			},
 			{
 				displayName: 'Mentions',
@@ -483,6 +474,34 @@ export const messagesFields: INodeProperties[] = [
 								},
 								description:
 									'Enter the numbers you want to mention separated by commas (ex: 5511999999999,5511888888888)',
+							},
+						],
+					},
+				],
+			},
+			{
+				displayName: 'Reply Message',
+				name: 'quoted',
+				type: 'fixedCollection',
+				typeOptions: {
+					multipleValues: false,
+				},
+				default: {
+					messageQuoted: {
+						messageId: '',
+					},
+				},
+				options: [
+					{
+						name: 'messageQuoted',
+						displayName: 'Message',
+						values: [
+							{
+								displayName: 'Message ID',
+								name: 'messageId',
+								type: 'string',
+								default: '',
+								description: 'ID of the message that will be replied to',
 							},
 						],
 					},
