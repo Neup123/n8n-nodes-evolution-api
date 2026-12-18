@@ -145,7 +145,7 @@ console.log('Candidate GIF video request fixtures passed.');
 
 /* Exact generated stable method set; newly optional fields remain opt-in for saved RC14 workflows. */
 const candidateManifest = JSON.parse(await readFile(new URL('../docs/baileys/contract-version.json', import.meta.url), 'utf8'));
-assert.equal(candidateManifest.baileys, '7.2.2');
+assert.equal(candidateManifest.baileys, '7.2.4');
 assert.deepEqual(Object.keys(BAILEYS_METHOD_METADATA).sort(), candidateManifest.methods);
 async function invokeFixture(resource, operation, parameters) {
 	const saved = { resource, operation, instanceName: 'test-instance', ...parameters };
@@ -237,4 +237,4 @@ assert.deepEqual(request.body,{action:'remove',participants:['15551234567@s.what
 assert.deepEqual(legacyRemove.json.data.updateParticipants,participantResult.result);
 const stickerSound = {sticker:{$base64:'Zml4dHVyZQ=='},sound:{$base64:'Zml4dHVyZQ=='}};
 assert.deepEqual((await invokeFixture('baileys-messages','sendMessage',{baileys_sendMessage_jid:'15551234567@s.whatsapp.net',baileys_sendMessage_content:JSON.stringify(stickerSound)})).content,stickerSound);
-console.log('Baileys 7.2.2 typed/legacy remove, response errors and optional sticker sound contract passed.');
+console.log('Baileys 7.2.4 typed/legacy remove, response errors and optional sticker sound contract passed.');
