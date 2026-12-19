@@ -1,3 +1,7 @@
+# 4.4.5
+
+- Synchronize Evolution 5.6.3 catalog schemas, all-image results and product create/update/delete image array examples. Saved operation keys are unchanged.
+
 # 4.4.4 (2026-12-18)
 
 - Synchronize generated metadata with Evolution 5.6.2 / Baileys 7.2.4. Existing HTTP sendButtons and list DTOs and saved operation keys remain unchanged. The server translates them to native interactive content.

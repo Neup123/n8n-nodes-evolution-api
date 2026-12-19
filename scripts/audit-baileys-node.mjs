@@ -172,6 +172,12 @@ assert(!Object.hasOwn(await invokeFixture('baileys-groups', 'groupCreate', group
 assert(!Object.hasOwn(await invokeFixture('baileys-groups', 'groupCreate', { ...groupBase, baileys_groupCreate_options: '{}' }), 'options'));
 assert.deepEqual((await invokeFixture('baileys-groups', 'groupCreate', { ...groupBase, baileys_groupCreate_options: '{"memberShareGroupHistoryMode":"admin_share"}' })).options, { memberShareGroupHistoryMode: 'admin_share' });
 console.log('Stable contract manifest and legacy/new optional parameter fixtures passed.');
+const catalogProduct = {name:'Synthetic',description:'fixture',price:1000,currency:'EUR',images:[{url:'https://mmg.whatsapp.net/retained'},{$base64:'aW1hZ2U='}]};
+assert.deepEqual(await invokeFixture('baileys-business','productCreate',{baileys_productCreate_create:JSON.stringify(catalogProduct)}),{create:catalogProduct});
+assert.deepEqual(await invokeFixture('baileys-business','productUpdate',{baileys_productUpdate_productId:'test-product',baileys_productUpdate_update:JSON.stringify(catalogProduct)}),{productId:'test-product',update:catalogProduct});
+assert.deepEqual(await invokeFixture('baileys-business','productDelete',{baileys_productDelete_productIds:['test-product']}),{productIds:['test-product']});
+console.log('Catalog CRUD image array request fixtures passed.');
+
 
 /* 7.2.1 preserves opaque catalog cursors and optional participant PN output. */
 const catalogOptions = { jid: '123456789@lid', limit: 25, cursor: 'opaque:cursor-not-base64' };

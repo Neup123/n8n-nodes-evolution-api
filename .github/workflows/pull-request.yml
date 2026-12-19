@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm --network none --entrypoint node n8n-evolution-contract:fixture /opt/test-n8n-candidate-runtime.mjs | tee n8n-runtime.log
-          grep -F 'N8N_RUNTIME_PASS: 26 isolated workflows' n8n-runtime.log
+          grep -F 'N8N_RUNTIME_PASS: 29 isolated workflows' n8n-runtime.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -53,7 +53,11 @@ const parameterLabels: Record<string, string> = {
 function parameterDescription(method: string, parameter: ParameterDefinition) {
 	const name = parameter.name;
 	if (method === 'getCatalog' && name === 'options')
-		return 'Enter JSON with optional jid (business owner PN or LID), limit, and opaque cursor. Omit jid to query the connected account catalog.';
+		return 'Enter JSON with optional jid (business owner PN or LID), limit, and opaque cursor. Omit jid for your own business catalog. Returned products include all images on Evolution 5.6.3+.';
+	if ((method === 'productCreate' && name === 'create') || (method === 'productUpdate' && name === 'update'))
+		return 'JSON product fields: name, description, price, currency, and images array. For updates, include the complete ordered list: retain original URLs as {url: ...}, add new image bytes as {$base64: ...}, omit the old image to remove it. Preserve all other desired fields.';
+	if (method === 'productDelete' && name === 'productIds')
+		return 'Exact catalog product IDs to delete. Verify the returned deleted count; do not retry an uncertain write automatically.';
 	if (method === 'fetchPrivacySettings' && name === 'force')
 		return 'Whether to bypass Baileys in-memory privacy state. Leave disabled for normal behavior.';
 	if (method === 'groupFetchAllParticipating' && name === 'includeParticipants')
