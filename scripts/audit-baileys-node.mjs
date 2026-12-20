@@ -175,6 +175,10 @@ console.log('Stable contract manifest and legacy/new optional parameter fixtures
 const catalogProduct = {name:'Synthetic',description:'fixture',price:1000,currency:'EUR',images:[{url:'https://mmg.whatsapp.net/retained'},{$base64:'aW1hZ2U='}]};
 assert.deepEqual(await invokeFixture('baileys-business','productCreate',{baileys_productCreate_create:JSON.stringify(catalogProduct)}),{create:catalogProduct});
 assert.deepEqual(await invokeFixture('baileys-business','productUpdate',{baileys_productUpdate_productId:'test-product',baileys_productUpdate_update:JSON.stringify(catalogProduct)}),{productId:'test-product',update:catalogProduct});
+const {price, currency, ...noPriceProduct}=catalogProduct;
+assert.deepEqual(await invokeFixture('baileys-business','productCreate',{baileys_productCreate_create:JSON.stringify(noPriceProduct)}),{create:noPriceProduct});
+assert.deepEqual(await invokeFixture('baileys-business','productUpdate',{baileys_productUpdate_productId:'test-product',baileys_productUpdate_update:JSON.stringify({...noPriceProduct,isHidden:true})}),{productId:'test-product',update:{...noPriceProduct,isHidden:true}});
+
 assert.deepEqual(await invokeFixture('baileys-business','productDelete',{baileys_productDelete_productIds:['test-product']}),{productIds:['test-product']});
 console.log('Catalog CRUD image array request fixtures passed.');
 
