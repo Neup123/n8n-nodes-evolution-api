@@ -1,3 +1,7 @@
+## 4.4.6
+
+- Synchronize Evolution 5.6.4 catalog no-price, visibility and safe diagnostics contract.
+
 # 4.4.5
 
 - Synchronize Evolution 5.6.3 catalog schemas, all-image results and product create/update/delete image array examples. Saved operation keys are unchanged.

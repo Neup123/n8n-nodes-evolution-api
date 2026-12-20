@@ -129,17 +129,20 @@ try {
     nativeWorkflow('FixtureTplCreate','settings-templates-api','create',{templateName:'fixture-new',templateSettings:'{"localReadTtlSeconds":30}'}),
   );
   const product = {name:'Synthetic',description:'fixture',price:1000,currency:'EUR',images:[{url:'https://mmg.whatsapp.net/retained'},{$base64:'aW1hZ2U='}]};
+  const {price,currency,...noPriceProduct}=product;
   workflows.push(
     nativeWorkflow('FixtureProduct01','baileys-business','productCreate',{baileys_productCreate_create:JSON.stringify(product)}),
     nativeWorkflow('FixtureProduct02','baileys-business','productUpdate',{baileys_productUpdate_productId:'test-product',baileys_productUpdate_update:JSON.stringify(product)}),
     nativeWorkflow('FixtureProduct03','baileys-business','productDelete',{baileys_productDelete_productIds:['test-product']}),
+    nativeWorkflow('FixtureProduct04','baileys-business','productCreate',{baileys_productCreate_create:JSON.stringify(noPriceProduct)}),
+    nativeWorkflow('FixtureProduct05','baileys-business','productUpdate',{baileys_productUpdate_productId:'test-product',baileys_productUpdate_update:JSON.stringify({...noPriceProduct,isHidden:true})}),
   );
   await writeFile(credPath, JSON.stringify(credentials), { mode: 0o600 });
   await writeFile(workflowsPath, JSON.stringify(workflows));
   await cli('import:credentials', '--input=' + credPath);
   await cli('import:workflow', '--input=' + workflowsPath);
   for (const w of workflows) await cli('execute', '--id=' + w.id);
-  assert.equal(requests.length, 29);
+  assert.equal(requests.length, 31);
   for (const request of requests.slice(0, 3)) {
     assert.equal(request.method, 'POST');
     assert.equal(request.path, '/message/sendMedia/fixture-instance');
@@ -208,12 +211,12 @@ try {
   assert.equal(requests[25].method,'POST');
   assert.equal(requests[25].path,'/settings-template/create');
   assert.deepEqual(requests[25].body,{name:'fixture-new',settings:{localReadTtlSeconds:30}});
-  for (const [index,operation,body] of [[26,'productCreate',{create:product}],[27,'productUpdate',{productId:'test-product',update:product}],[28,'productDelete',{productIds:['test-product']}]]) {
+  for (const [index,operation,body] of [[26,'productCreate',{create:product}],[27,'productUpdate',{productId:'test-product',update:product}],[28,'productDelete',{productIds:['test-product']}],[29,'productCreate',{create:noPriceProduct}],[30,'productUpdate',{productId:'test-product',update:{...noPriceProduct,isHidden:true}}]]) {
     assert.equal(requests[index].path, '/baileys/business/'+operation+'/fixture-instance');
     assert.deepEqual(requests[index].body,body);
     assert.equal(requests[index].keyMatches,true);
   }
-  console.log('N8N_RUNTIME_PASS: 29 isolated workflows, including catalog CRUD image arrays, typed and legacy PN/LID removal, linked media and settings templates');
+  console.log('N8N_RUNTIME_PASS: 31 isolated workflows, including catalog CRUD image arrays, typed and legacy PN/LID removal, linked media and settings templates');
 } finally {
   await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });

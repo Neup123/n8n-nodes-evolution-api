@@ -55,7 +55,7 @@ function parameterDescription(method: string, parameter: ParameterDefinition) {
 	if (method === 'getCatalog' && name === 'options')
 		return 'Enter JSON with optional jid (business owner PN or LID), limit, and opaque cursor. Omit jid for your own business catalog. Returned products include all images on Evolution 5.6.3+.';
 	if ((method === 'productCreate' && name === 'create') || (method === 'productUpdate' && name === 'update'))
-		return 'JSON product fields: name, description, price, currency, and images array. For updates, include the complete ordered list: retain original URLs as {url: ...}, add new image bytes as {$base64: ...}, omit the old image to remove it. Preserve all other desired fields.';
+		return 'Required JSON: name, description, images array. Optional price and currency must be supplied together; omit both for a no-price product (hasPrice false). isHidden defaults to false on create and update; explicitly set true to request hidden visibility. For updates, include the complete ordered list: retain original URLs as {url: ...}, add new image bytes as {$base64: ...}, omit the old image to remove it. Preserve all other desired fields.';
 	if (method === 'productDelete' && name === 'productIds')
 		return 'Exact catalog product IDs to delete. Verify the returned deleted count; do not retry an uncertain write automatically.';
 	if (method === 'fetchPrivacySettings' && name === 'force')
