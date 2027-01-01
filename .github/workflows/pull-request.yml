@@ -29,6 +29,10 @@ jobs:
           persist-credentials: false
       - name: Verify pinned API contract files
         run: node scripts/check-api-contract-drift.mjs .contract-api
+      - name: Install schema parser
+        run: python3 -m pip install --user PyYAML==6.0.2
+      - name: Compare typed schema snapshots
+        run: python3 scripts/check-schema-snapshots.py .contract-api
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
