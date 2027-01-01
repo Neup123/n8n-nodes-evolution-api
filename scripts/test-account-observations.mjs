@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const { accountObservation } = createRequire(import.meta.url)('../dist/nodes/EvolutionApi/execute/messages/accountObservation.js');
+let request;
+const params = { operation: 'get-default-disappearing-mode', accountObservationInstance: 'demo', live: true };
+const ef = { getNode: () => ({ name: 'test', type: 'test', typeVersion: 1, position: [0,0], parameters: params }), getNodeParameter: (key, _, fallback) => params[key] ?? fallback, getCredentials: async () => ({ 'server-url': 'https://example.invalid', apikey: 'synthetic' }), helpers: { request: async options => { request = options; return { result: {} }; } } };
+await accountObservation(ef); assert.equal(request.uri, 'https://example.invalid/baileys/account/fetchDefaultDisappearingMode/demo'); assert.deepEqual(request.body, {}); assert.equal(request.qs, undefined);
+params.operation = 'get-new-chat-thread-cap'; await accountObservation(ef); assert.equal(request.uri, 'https://example.invalid/baileys/account/fetchNewChatThreadCap/demo');
+params.operation = 'unknown'; request = undefined; await assert.rejects(() => accountObservation(ef)); assert.equal(request, undefined);
+console.log('account observations smoke passed');

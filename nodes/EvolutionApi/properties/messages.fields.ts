@@ -1,6 +1,7 @@
 import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
+	{ displayName: 'Instance Name', name: 'accountObservationInstance', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['messages-api'], operation: ['get-default-disappearing-mode', 'get-new-chat-thread-cap'] } } },
 	{ displayName: 'Instance Name', name: 'groupEvidenceInstance', type: 'string', default: '', required: true,
 	  displayOptions: { show: { resource: ['messages-api'], operation: ['get-group-metadata-batch', 'get-community-subgroup-counts'] } } },
 	{ displayName: 'Group JIDs', name: 'groupEvidenceJids', type: 'string', default: '', required: true,
