@@ -19,6 +19,9 @@ export async function setWebhook(ef: IExecuteFunctions) {
 			const webhookByEvents = ef.getNodeParameter('webhookByEvents', 0);
 			const webhookBase64 = ef.getNodeParameter('webhookBase64', 0);
 			const webhookEvents = ef.getNodeParameter('webhookEvents', 0) || [];
+			if (Array.isArray(webhookEvents) && webhookEvents.includes('GROUP_UPDATE')) {
+				throw new NodeOperationError(ef.getNode(), 'GROUP_UPDATE is not supported by the draft API. Select GROUPS_UPDATE explicitly and save the workflow.');
+			}
 
 			const body = {
 				webhook: {
@@ -66,6 +69,7 @@ export async function setWebhook(ef: IExecuteFunctions) {
 			},
 		};
 	} catch (error) {
+		if (error instanceof NodeOperationError && error.message.startsWith('GROUP_UPDATE') && !ef.continueOnFail()) throw error;
 		const errorData = {
 			success: false,
 			error: {
