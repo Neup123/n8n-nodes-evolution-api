@@ -10,5 +10,5 @@ const module = {exports:{}};
 runInNewContext(js,{module,exports:module.exports,require:()=>({}),TypeError,JSON});
 const normalize = module.exports.normalizeStringArray;
 assert.equal(JSON.stringify(normalize(['a','["b","c"]'])),JSON.stringify(['a','b','c']));
-for (const value of [null, 3, true, {}, ['ok', null]]) assert.throws(()=>normalize(value),/Expected an array of strings/);
+for (const value of [null, 3, true, {}, ['ok', null], '[1]', '[null]', '[true]', '[{}]']) assert.throws(()=>normalize(value),/Expected an array of strings/);
 console.log('Synthetic typed string-array safety passed');
