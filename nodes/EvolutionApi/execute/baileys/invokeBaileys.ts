@@ -13,7 +13,7 @@ function isMissing(value: unknown) {
 export function normalizeStringArray(value: unknown): string[] {
 	const values = Array.isArray(value) ? value.flat(Infinity) : [value];
 	return values.flatMap((entry) => {
-		if (typeof entry !== 'string') return String(entry);
+		if (typeof entry !== 'string') throw new TypeError('Expected an array of strings');
 		const trimmed = entry.trim();
 		if (!trimmed) return [];
 		try {

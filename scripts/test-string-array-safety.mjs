@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+const source = readFileSync('nodes/EvolutionApi/execute/baileys/invokeBaileys.ts','utf8');
+const js = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+const module = {exports:{}};
+runInNewContext(js,{module,exports:module.exports,require:()=>({}),TypeError,JSON});
+const normalize = module.exports.normalizeStringArray;
+assert.equal(JSON.stringify(normalize(['a','["b","c"]'])),JSON.stringify(['a','b','c']));
+for (const value of [null, 3, true, {}, ['ok', null]]) assert.throws(()=>normalize(value),/Expected an array of strings/);
+console.log('Synthetic typed string-array safety passed');
