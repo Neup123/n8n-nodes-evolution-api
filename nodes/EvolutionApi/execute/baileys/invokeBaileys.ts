@@ -76,7 +76,10 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 				: schema.type === 'object' || schema.type === 'array' || !schema.type
 				? parseJsonParameter(ef, parameter.name, value)
 				: value;
-		if ((schema.type === 'boolean' && typeof normalized !== 'boolean') ||
+		if ((schema.type === 'string' && typeof normalized !== 'string') ||
+			(schema.type === 'array' && !Array.isArray(normalized)) ||
+			(schema.type === 'object' && (typeof normalized !== 'object' || normalized === null || Array.isArray(normalized))) ||
+			(schema.type === 'boolean' && typeof normalized !== 'boolean') ||
 			(schema.type === 'number' && (typeof normalized !== 'number' || !Number.isFinite(normalized))) ||
 			(schema.type === 'integer' && (typeof normalized !== 'number' || !Number.isSafeInteger(normalized)))) {
 			throw new NodeOperationError(ef.getNode(), `${parameter.name} has an invalid type.`);
