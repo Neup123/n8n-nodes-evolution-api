@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const { groupEvidence } = createRequire(import.meta.url)('../dist/nodes/EvolutionApi/execute/messages/groupEvidence.js');
+let request;
+const params = { operation: 'get-group-metadata-batch', groupEvidenceInstance: 'demo', groupEvidenceJids: '123@g.us,456@g.us', live: true };
+const ef = { getNode: () => ({ name: 'test', type: 'test', typeVersion: 1, position: [0,0], parameters: params }), getNodeParameter: (key, _, fallback) => params[key] ?? fallback, getCredentials: async () => ({ 'server-url': 'https://example.invalid', apikey: 'synthetic' }), helpers: { request: async options => { request = options; return { result: {} }; } } };
+await groupEvidence(ef);
+assert.equal(request.uri, 'https://example.invalid/baileys/groups/groupMetadataBatch/demo');
+assert.deepEqual(request.body, { jids: ['123@g.us', '456@g.us'] });
+assert.equal(request.qs, undefined);
+params.groupEvidenceJids = '123@g.us,123@g.us'; request = undefined;
+await assert.rejects(() => groupEvidence(ef)); assert.equal(request, undefined);
+params.operation = 'get-community-subgroup-counts'; params.groupEvidenceParent = '123@g.us';
+await groupEvidence(ef); assert.deepEqual(request.body, { parentJid: '123@g.us' });
+assert.equal(request.uri, 'https://example.invalid/baileys/communities/communitySubgroupCounts/demo');
+console.log('group evidence smoke passed');
