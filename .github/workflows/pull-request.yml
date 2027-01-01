@@ -20,6 +20,15 @@ jobs:
         uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Checkout pinned API contract
+        uses: actions/checkout@v5
+        with:
+          repository: Neup123/evolution-api
+          ref: eb825043ef09ad4f3c7c0940ca22ff66a2e7b52e
+          path: .contract-api
+          persist-credentials: false
+      - name: Verify pinned API contract files
+        run: node scripts/check-api-contract-drift.mjs .contract-api
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -32,6 +41,8 @@ jobs:
         run: pnpm build
       - name: Settings template route regression
         run: node --test test/settings-template-operation.test.cjs
+      - name: Interactive and receipt contract smoke
+        run: node scripts/test-interactive-response.mjs
       - name: Lint
         run: pnpm lint
       - name: Audit Baileys contract
