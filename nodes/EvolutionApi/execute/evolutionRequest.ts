@@ -9,7 +9,10 @@ export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestO
 	const query = { ...(options.qs || {}) };
 	if (!allowLive) delete query.live;
 	let body = options.body;
-	if (!allowLive && body && typeof body === 'object' && !Array.isArray(body) && Object.getPrototypeOf(body) === Object.prototype) {
+	if (!allowLive && body != null) {
+		if (typeof body !== 'object' || Array.isArray(body) || ![Object.prototype, null].includes(Object.getPrototypeOf(body))) {
+			throw new Error('Local-only requests require a plain object body');
+		}
 		body = { ...body };
 		delete body.live;
 	}
