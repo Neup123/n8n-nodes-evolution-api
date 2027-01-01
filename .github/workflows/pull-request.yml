@@ -47,6 +47,14 @@ jobs:
         run: node --test test/settings-template-operation.test.cjs
       - name: Interactive and receipt contract smoke
         run: node scripts/test-interactive-response.mjs
+      - name: Typed node operation smokes
+        run: |
+          node scripts/test-observed-mutes.mjs
+          node scripts/test-privacy-exceptions.mjs
+          node scripts/test-group-evidence.mjs
+          node scripts/test-account-observations.mjs
+          node scripts/test-stored-message-evidence.mjs
+          node scripts/test-stored-action.mjs
       - name: Lint
         run: pnpm lint
       - name: Audit Baileys contract
