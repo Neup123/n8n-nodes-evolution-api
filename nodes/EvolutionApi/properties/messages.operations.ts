@@ -12,6 +12,8 @@ export const messagesOperationsOptions: INodeProperties = {
 		},
 	},
 	options: [
+		{ name: 'Get Group Metadata Batch', action: 'Get group metadata batch', description: 'Read verified metadata for selected groups', value: 'get-group-metadata-batch' },
+		{ name: 'Get Community Subgroup Counts', action: 'Get community subgroup counts', description: 'Read observed subgroup counts for a verified community', value: 'get-community-subgroup-counts' },
 		{ name: 'Get Privacy Exceptions', action: 'Get privacy exceptions', description: 'Read observed account privacy exception identifiers', value: 'get-privacy-exceptions' },
 		{ name: 'Get Observed Status Mutes', action: 'Get observed status mutes', description: 'Read locally observed status mute changes', value: 'get-observed-status-mutes' },
 		{

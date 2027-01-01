@@ -1,6 +1,14 @@
 import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
+	{ displayName: 'Instance Name', name: 'groupEvidenceInstance', type: 'string', default: '', required: true,
+	  displayOptions: { show: { resource: ['messages-api'], operation: ['get-group-metadata-batch', 'get-community-subgroup-counts'] } } },
+	{ displayName: 'Group JIDs', name: 'groupEvidenceJids', type: 'string', default: '', required: true,
+	  description: 'One to 20 distinct full group JIDs separated by commas',
+	  displayOptions: { show: { resource: ['messages-api'], operation: ['get-group-metadata-batch'] } } },
+	{ displayName: 'Community JID', name: 'groupEvidenceParent', type: 'string', default: '', required: true,
+	  description: 'Exact full community group JID with verified administrator authority',
+	  displayOptions: { show: { resource: ['messages-api'], operation: ['get-community-subgroup-counts'] } } },
 	{
 		displayName: 'Instance Name', name: 'privacyExceptionsInstanceName', type: 'string', default: '', required: true,
 		displayOptions: { show: { resource: ['messages-api'], operation: ['get-privacy-exceptions'] } },
