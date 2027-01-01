@@ -111,12 +111,24 @@ export const eventsFields: INodeProperties[] = [
 		default: [],
 		options: [
 			{
+				name: 'BLOCKLIST_SET',
+				value: 'BLOCKLIST_SET',
+			},
+			{
+				name: 'BLOCKLIST_UPDATE',
+				value: 'BLOCKLIST_UPDATE',
+			},
+			{
 				name: 'CALL',
 				value: 'CALL',
 			},
 			{
 				name: 'CHATS_DELETE',
 				value: 'CHATS_DELETE',
+			},
+			{
+				name: 'CHATS_LOCK',
+				value: 'CHATS_LOCK',
 			},
 			{
 				name: 'CHATS_SET',
@@ -223,6 +235,22 @@ export const eventsFields: INodeProperties[] = [
 				value: 'MESSAGES_UPSERT',
 			},
 			{
+				name: 'NEWSLETTER_PARTICIPANTS_UPDATE',
+				value: 'NEWSLETTER_PARTICIPANTS_UPDATE',
+			},
+			{
+				name: 'NEWSLETTER_REACTION',
+				value: 'NEWSLETTER_REACTION',
+			},
+			{
+				name: 'NEWSLETTER_SETTINGS_UPDATE',
+				value: 'NEWSLETTER_SETTINGS_UPDATE',
+			},
+			{
+				name: 'NEWSLETTER_VIEW',
+				value: 'NEWSLETTER_VIEW',
+			},
+			{
 				name: 'PRESENCE_UPDATE',
 				value: 'PRESENCE_UPDATE',
 			},
@@ -241,6 +269,10 @@ export const eventsFields: INodeProperties[] = [
 			{
 				name: 'TYPEBOT_CHANGE_STATUS',
 				value: 'TYPEBOT_CHANGE_STATUS',
+			},
+			{
+				name: 'SETTINGS_UPDATE',
+				value: 'SETTINGS_UPDATE',
 			},
 			{
 				name: 'TYPEBOT_START',
@@ -315,12 +347,24 @@ export const eventsFields: INodeProperties[] = [
 		default: [],
 		options: [
 			{
+				name: 'BLOCKLIST_SET',
+				value: 'BLOCKLIST_SET',
+			},
+			{
+				name: 'BLOCKLIST_UPDATE',
+				value: 'BLOCKLIST_UPDATE',
+			},
+			{
 				name: 'CALL',
 				value: 'CALL',
 			},
 			{
 				name: 'CHATS_DELETE',
 				value: 'CHATS_DELETE',
+			},
+			{
+				name: 'CHATS_LOCK',
+				value: 'CHATS_LOCK',
 			},
 			{
 				name: 'CHATS_SET',
@@ -427,6 +471,22 @@ export const eventsFields: INodeProperties[] = [
 				value: 'MESSAGES_UPSERT',
 			},
 			{
+				name: 'NEWSLETTER_PARTICIPANTS_UPDATE',
+				value: 'NEWSLETTER_PARTICIPANTS_UPDATE',
+			},
+			{
+				name: 'NEWSLETTER_REACTION',
+				value: 'NEWSLETTER_REACTION',
+			},
+			{
+				name: 'NEWSLETTER_SETTINGS_UPDATE',
+				value: 'NEWSLETTER_SETTINGS_UPDATE',
+			},
+			{
+				name: 'NEWSLETTER_VIEW',
+				value: 'NEWSLETTER_VIEW',
+			},
+			{
 				name: 'PRESENCE_UPDATE',
 				value: 'PRESENCE_UPDATE',
 			},
@@ -445,6 +505,10 @@ export const eventsFields: INodeProperties[] = [
 			{
 				name: 'TYPEBOT_CHANGE_STATUS',
 				value: 'TYPEBOT_CHANGE_STATUS',
+			},
+			{
+				name: 'SETTINGS_UPDATE',
+				value: 'SETTINGS_UPDATE',
 			},
 			{
 				name: 'TYPEBOT_START',
