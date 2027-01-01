@@ -17,14 +17,14 @@ export async function setRabbitMQ(ef: IExecuteFunctions) {
 			const enabled = ef.getNodeParameter('enabled', 0);
 			const rabbitMQEvents = ef.getNodeParameter('rabbitMQEvents', 0) || [];
 			if (enabled === true && (!Array.isArray(rabbitMQEvents) || rabbitMQEvents.length === 0)) throw new NodeOperationError(ef.getNode(), 'Select at least one event before enabling this integration.');
-			if (Array.isArray(rabbitMQEvents) && rabbitMQEvents.includes('GROUP_UPDATE')) {
+			if (enabled === true && Array.isArray(rabbitMQEvents) && rabbitMQEvents.includes('GROUP_UPDATE')) {
 				throw new NodeOperationError(ef.getNode(), 'GROUP_UPDATE is not supported by the draft API. Select GROUPS_UPDATE explicitly and save the workflow.');
 			}
 
 			const body = {
 				rabbitmq: {
 					enabled: enabled,
-					events: rabbitMQEvents,
+					events: enabled === false ? [] : rabbitMQEvents,
 				},
 			};
 
