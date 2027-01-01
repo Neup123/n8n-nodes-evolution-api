@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { eventsFields } = require('../dist/nodes/EvolutionApi/properties/events.fields.js');
+for (const name of ['webhookEvents', 'rabbitMQEvents']) {
+  const field = eventsFields.find(item => item.name === name);
+  assert.deepEqual(field.default, []);
+  const values = field.options.map(option => option.value);
+  for (const event of ['GROUP_JOIN_REQUEST','LID_MAPPING_UPDATE','MESSAGES_EDITED','MESSAGE_RECEIPT_UPDATE','MESSAGES_UPDATE']) assert.equal(values.filter(value => value === event).length, 1, `${name}: ${event}`);
+}
+console.log('event options smoke passed');
