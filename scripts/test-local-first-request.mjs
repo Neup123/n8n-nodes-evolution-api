@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
+const src = (await readFile('nodes/EvolutionApi/execute/evolutionRequest.ts','utf8')).replace(/^import .* from 'n8n-workflow';\s*/,'');
+const { evolutionRequest } = await import(`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(src)).toString('base64')}`);
+let observed;
+const ef = { getCredentials: async () => ({'server-url':'http://synthetic.invalid',apikey:'synthetic'}), getNodeParameter: (_n,_i,fallback) => fallback, helpers: {request: async options => { observed=options; return {}; }} };
+await evolutionRequest(ef,{uri:'/synthetic',method:'POST',qs:{page:1}});
+assert.deepEqual(observed.qs,{page:1});
+ef.getNodeParameter = () => true;
+await evolutionRequest(ef,{uri:'/synthetic',method:'POST',qs:{page:1}});
+assert.deepEqual(observed.qs,{page:1,live:true});
+await evolutionRequest(ef,{uri:'/synthetic',method:'POST',qs:{page:1}},false);
+assert.deepEqual(observed.qs,{page:1});
+await evolutionRequest(ef,{uri:'/synthetic',method:'POST',qs:{page:1,live:true}},false);
+assert.deepEqual(observed.qs,{page:1});
+console.log('Synthetic local-first request smoke passed; no network calls');

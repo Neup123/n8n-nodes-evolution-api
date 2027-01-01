@@ -6,6 +6,8 @@ export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestO
 	const apiKey = credentials.apikey;
 	const archiveApiKey = credentials.archiveApiKey;
 	const live = allowLive && ef.getNodeParameter('live', 0, false) === true;
+	const query = { ...(options.qs || {}) };
+	if (!allowLive) delete query.live;
 
 	const requestOptions: IRequestOptions = {
 		...options,
@@ -15,7 +17,7 @@ export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestO
 			...(options.headers || {}),
 		},
 		uri: `${serverUrl}${options.uri}`,
-		qs: live ? { ...(options.qs || {}), live: true } : options.qs,
+		qs: live ? { ...query, live: true } : allowLive ? options.qs : query,
 	};
 
 	return await ef.helpers.request(requestOptions);
