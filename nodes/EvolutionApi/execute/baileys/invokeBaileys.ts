@@ -76,6 +76,11 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 				: schema.type === 'object' || schema.type === 'array' || !schema.type
 				? parseJsonParameter(ef, parameter.name, value)
 				: value;
+		if ((schema.type === 'boolean' && typeof normalized !== 'boolean') ||
+			(schema.type === 'number' && (typeof normalized !== 'number' || !Number.isFinite(normalized))) ||
+			(schema.type === 'integer' && (typeof normalized !== 'number' || !Number.isSafeInteger(normalized)))) {
+			throw new NodeOperationError(ef.getNode(), `${parameter.name} has an invalid type.`);
+		}
 		if (schema.enum && !schema.enum.includes(normalized)) {
 			throw new NodeOperationError(ef.getNode(), `${parameter.name} has an unsupported value.`);
 		}
