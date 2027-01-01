@@ -2,6 +2,16 @@ import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
 	{
+		displayName: 'Instance Name', name: 'privacyExceptionsInstanceName', type: 'string', default: '', required: true,
+		displayOptions: { show: { resource: ['messages-api'], operation: ['get-privacy-exceptions'] } },
+	},
+	{
+		displayName: 'Privacy Category', name: 'privacyExceptionsCategory', type: 'options', default: 'last', required: true,
+		description: 'Status refers to About privacy, not the status audience',
+		options: [{ name: 'Last Seen', value: 'last' }, { name: 'Profile', value: 'profile' }, { name: 'About', value: 'status' }, { name: 'Group Add', value: 'groupadd' }],
+		displayOptions: { show: { resource: ['messages-api'], operation: ['get-privacy-exceptions'] } },
+	},
+	{
 		displayName: 'Instance Name', name: 'statusMutesInstanceName', type: 'string', default: '', required: true,
 		description: 'Instance whose locally observed status mute changes should be read',
 		displayOptions: { show: { resource: ['messages-api'], operation: ['get-observed-status-mutes'] } },

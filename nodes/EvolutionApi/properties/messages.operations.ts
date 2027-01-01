@@ -12,6 +12,7 @@ export const messagesOperationsOptions: INodeProperties = {
 		},
 	},
 	options: [
+		{ name: 'Get Privacy Exceptions', action: 'Get privacy exceptions', description: 'Read observed account privacy exception identifiers', value: 'get-privacy-exceptions' },
 		{ name: 'Get Observed Status Mutes', action: 'Get observed status mutes', description: 'Read locally observed status mute changes', value: 'get-observed-status-mutes' },
 		{
 			name: 'Get Interactive Response',
