@@ -19,6 +19,7 @@ import { sendPoll } from './messages/sendPoll';
 import { sendContact } from './messages/sendContact';
 import { sendStories } from './messages/sendStories';
 import { sendText } from './messages/sendText';
+import { accountObservation } from './messages/accountObservation';
 import { groupEvidence } from './messages/groupEvidence';
 import { getPrivacyExceptions } from './messages/getPrivacyExceptions';
 import { getObservedStatusMutes } from './messages/getObservedStatusMutes';
@@ -137,6 +138,8 @@ export const resourceOperationsFunctions: ResourceOperationFunctions = {
 		'set-proxy': setProxy,
 	},
 	'messages-api': {
+		'get-default-disappearing-mode': accountObservation,
+		'get-new-chat-thread-cap': accountObservation,
 		'get-group-metadata-batch': groupEvidence,
 		'get-community-subgroup-counts': groupEvidence,
 		'get-privacy-exceptions': getPrivacyExceptions,

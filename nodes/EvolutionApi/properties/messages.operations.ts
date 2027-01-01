@@ -12,6 +12,8 @@ export const messagesOperationsOptions: INodeProperties = {
 		},
 	},
 	options: [
+		{ name: 'Get Default Disappearing Mode', action: 'Get default disappearing mode', description: 'Read the observed account default timer', value: 'get-default-disappearing-mode' },
+		{ name: 'Get New Chat Thread Cap', action: 'Get new chat thread cap', description: 'Read observed account thread cap facts', value: 'get-new-chat-thread-cap' },
 		{ name: 'Get Group Metadata Batch', action: 'Get group metadata batch', description: 'Read verified metadata for selected groups', value: 'get-group-metadata-batch' },
 		{ name: 'Get Community Subgroup Counts', action: 'Get community subgroup counts', description: 'Read observed subgroup counts for a verified community', value: 'get-community-subgroup-counts' },
 		{ name: 'Get Privacy Exceptions', action: 'Get privacy exceptions', description: 'Read observed account privacy exception identifiers', value: 'get-privacy-exceptions' },
