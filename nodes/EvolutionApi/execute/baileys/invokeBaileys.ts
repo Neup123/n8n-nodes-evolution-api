@@ -60,7 +60,7 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 
 	for (const parameter of definition.parameters) {
 		const fieldName = baileysParameterFieldName(method, parameter.name);
-		const schema = parameter.schema as { type?: string; items?: { type?: string; minLength?: number }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
+		const schema = parameter.schema as { type?: string; items?: { type?: string; minLength?: number; required?: readonly string[] }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
 		const explicit = isStableExplicitField(fieldName);
 		if (explicit && !Object.prototype.hasOwnProperty.call(savedParameters, fieldName)) continue;
 		const value = ef.getNodeParameter(fieldName, 0, explicit ? undefined : schema.enum?.[0]);
@@ -89,6 +89,9 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 		}
 		if (Array.isArray(normalized) && schema.items?.type === 'object' && normalized.some((item) => item === null || typeof item !== 'object' || Array.isArray(item))) {
 			throw new NodeOperationError(ef.getNode(), `${parameter.name} requires object items.`);
+		}
+		if (Array.isArray(normalized) && schema.items?.type === 'object' && schema.items.required && normalized.some((item) => schema.items!.required!.some((key) => !Object.prototype.hasOwnProperty.call(item, key) || item[key] === undefined || item[key] === null))) {
+			throw new NodeOperationError(ef.getNode(), `${parameter.name} has an object item missing a required field.`);
 		}
 		if (Array.isArray(normalized) && schema.minItems !== undefined && normalized.length < schema.minItems) {
 			throw new NodeOperationError(ef.getNode(), `${parameter.name} requires at least ${schema.minItems} item(s).`);
