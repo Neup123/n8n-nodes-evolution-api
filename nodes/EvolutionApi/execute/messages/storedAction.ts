@@ -24,6 +24,7 @@ export async function storedAction(ef: IExecuteFunctions) {
 		let options: unknown;
 		try { options = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { throw new NodeOperationError(node, 'Selected options must be a JSON array.'); }
 		if (typeof messageId !== 'string' || !idValid(messageId) || !Array.isArray(options) || options.length > 12 || !options.every(option => typeof option === 'string' && option.length <= 100 && /\S/.test(option) && !/[\x00-\x1f\x7f]/.test(option)) || new Set(options).size !== options.length) throw new NodeOperationError(node, 'Enter a valid archive ID and up to 12 distinct option labels.');
+		if (options.length === 0 && ef.getNodeParameter('storedActionConfirmClear', 0, false) !== true) throw new NodeOperationError(node, 'Confirm clearing the vote when no options are selected.');
 		body = { messageId, selectedOptions: options }; path = 'pollVoteStored';
 	} else throw new NodeOperationError(node, 'Select a valid stored action.');
 	const response = await evolutionRequest(ef, { method: 'POST', uri: `/baileys/messages/${path}/${encodeURIComponent(instance)}`, body, json: true }, false);
