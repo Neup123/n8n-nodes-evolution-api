@@ -10,12 +10,15 @@ function isMissing(value: unknown) {
 	return value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
 }
 
-export function normalizeStringArray(value: unknown): string[] {
+export function normalizeStringArray(value: unknown, minLength = 0): string[] {
 	const values = Array.isArray(value) ? value.flat(Infinity) : [value];
 	return values.flatMap((entry) => {
 		if (typeof entry !== 'string') throw new TypeError('Expected an array of strings');
 		const trimmed = entry.trim();
-		if (!trimmed) return [];
+		if (!trimmed) {
+			if (minLength > 0) throw new TypeError('String array item is too short');
+			return [];
+		}
 		let parsed: unknown;
 		try {
 			parsed = JSON.parse(trimmed);
@@ -23,10 +26,11 @@ export function normalizeStringArray(value: unknown): string[] {
 			// n8n's multiple-values control already creates the array. Accept a
 			// bracket-wrapped single value as a convenience for existing workflows.
 		}
-		if (Array.isArray(parsed)) return normalizeStringArray(parsed);
+		if (Array.isArray(parsed)) return normalizeStringArray(parsed, minLength);
 		if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
-			return trimmed.slice(1, -1).split(',').map((item) => item.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+			return normalizeStringArray(trimmed.slice(1, -1).split(',').map((item) => item.trim().replace(/^['"]|['"]$/g, '')), minLength);
 		}
+		if (trimmed.length < minLength) throw new TypeError('String array item is too short');
 		return trimmed;
 	});
 }
@@ -56,7 +60,7 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 
 	for (const parameter of definition.parameters) {
 		const fieldName = baileysParameterFieldName(method, parameter.name);
-		const schema = parameter.schema as { type?: string; items?: { type?: string }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
+		const schema = parameter.schema as { type?: string; items?: { type?: string; minLength?: number }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
 		const explicit = isStableExplicitField(fieldName);
 		if (explicit && !Object.prototype.hasOwnProperty.call(savedParameters, fieldName)) continue;
 		const value = ef.getNodeParameter(fieldName, 0, explicit ? undefined : schema.enum?.[0]);
@@ -68,7 +72,7 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 		}
 		const normalized =
 			schema.type === 'array' && schema.items?.type === 'string'
-				? normalizeStringArray(value)
+				? normalizeStringArray(value, schema.items?.minLength ?? 0)
 				: schema.type === 'object' || schema.type === 'array' || !schema.type
 				? parseJsonParameter(ef, parameter.name, value)
 				: value;
