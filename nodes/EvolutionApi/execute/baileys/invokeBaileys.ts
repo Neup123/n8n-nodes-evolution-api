@@ -16,13 +16,14 @@ export function normalizeStringArray(value: unknown): string[] {
 		if (typeof entry !== 'string') throw new TypeError('Expected an array of strings');
 		const trimmed = entry.trim();
 		if (!trimmed) return [];
+		let parsed: unknown;
 		try {
-			const parsed = JSON.parse(trimmed);
-			if (Array.isArray(parsed)) return normalizeStringArray(parsed);
+			parsed = JSON.parse(trimmed);
 		} catch {
 			// n8n's multiple-values control already creates the array. Accept a
 			// bracket-wrapped single value as a convenience for existing workflows.
 		}
+		if (Array.isArray(parsed)) return normalizeStringArray(parsed);
 		if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
 			return trimmed.slice(1, -1).split(',').map((item) => item.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
 		}
