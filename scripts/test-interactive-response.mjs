@@ -26,3 +26,20 @@ params.interactiveMessageId = 'archive_123';
 params.interactiveInstanceName = ' ';
 await assert.rejects(() => getInteractiveResponse(ef), /Instance Name/);
 console.log('interactive response synthetic request/response smoke passed');
+
+// Snapshot schemas are copied from the exact API draft SHA in each fixture.
+const Ajv = require('ajv');
+const contract = require('../test/fixtures/interactive-response-contract.json');
+const receiptContract = require('../test/fixtures/receipt-contract.json');
+const ajv = new Ajv({ allErrors: true });
+const requestValid = ajv.compile(contract.request);
+const responseValid = ajv.compile(contract.response);
+assert.equal(requestValid({ messageId: 'archive_123' }), true);
+assert.equal(requestValid({ messageId: 'bad/id' }), false);
+assert.equal(requestValid({ messageId: 'archive_123', live: true }), false);
+assert.equal(responseValid(result.json.data), true, JSON.stringify(responseValid.errors));
+assert.equal(responseValid({ method: 'getInteractiveResponse', result: { messageId: 'archive_123', response: null, parentMessageId: 'outgoing_1' } }), false);
+const receiptValid = ajv.compile({ $ref: '#/components/schemas/Receipt', components: { schemas: receiptContract.schemas } });
+assert.equal(receiptValid({ key: { remoteJid: '15551234567@s.whatsapp.net', id: 'TEST', fromMe: true }, receipt: { userJid: '15551234567@s.whatsapp.net', playedTimestamp: 1760000001 } }), true, JSON.stringify(receiptValid.errors));
+assert.equal(receiptValid({ key: { remoteJid: '15551234567@s.whatsapp.net', id: 'TEST', fromMe: true }, receipt: { playedTimestamp: 'invalid' } }), false);
+console.log('pinned request, response and played receipt contract smoke passed');

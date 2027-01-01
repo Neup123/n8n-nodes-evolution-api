@@ -1,0 +1,82 @@
+{
+  "source": "Neup123/evolution-api@eb825043ef09ad4f3c7c0940ca22ff66a2e7b52e",
+  "schemas": {
+    "Receipt": {
+      "type": "object",
+      "required": [
+        "key",
+        "receipt"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/components/schemas/MessageKey"
+        },
+        "receipt": {
+          "type": "object",
+          "properties": {
+            "userJid": {
+              "$ref": "#/components/schemas/Jid"
+            },
+            "readTimestamp": {
+              "type": "integer"
+            },
+            "playedTimestamp": {
+              "type": "integer"
+            },
+            "receiptTimestamp": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "MessageKey": {
+      "type": "object",
+      "required": [
+        "remoteJid",
+        "id",
+        "fromMe"
+      ],
+      "properties": {
+        "remoteJid": {
+          "$ref": "#/components/schemas/Jid"
+        },
+        "remoteJidAlt": {
+          "$ref": "#/components/schemas/Jid"
+        },
+        "id": {
+          "type": "string",
+          "description": "WhatsApp message ID. Use this as the primary idempotency key together with remoteJid."
+        },
+        "fromMe": {
+          "type": "boolean",
+          "description": "True when the connected account sent the message."
+        },
+        "participant": {
+          "$ref": "#/components/schemas/Jid"
+        },
+        "participantAlt": {
+          "$ref": "#/components/schemas/Jid"
+        },
+        "device": {
+          "type": "integer",
+          "description": "Observed native device index when supplied; not an identity mapping or inferred fallback."
+        },
+        "addressingMode": {
+          "type": "string",
+          "description": "Native addressing mode when supplied; safe messageKeyEvidence separately bounds known PN/LID modes."
+        }
+      },
+      "additionalProperties": true
+    },
+    "Jid": {
+      "type": "string",
+      "description": "WhatsApp JID. Common suffixes are @s.whatsapp.net (phone), @lid (linked identity), @g.us (group), @newsletter, and @broadcast.",
+      "examples": [
+        "120363000000000000@g.us"
+      ]
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "source": "Neup123/evolution-api@eb825043ef09ad4f3c7c0940ca22ff66a2e7b52e",
+  "request": {
+    "type": "object",
+    "properties": {
+      "messageId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,128}$",
+        "description": "Exact Evolution archived Message.id, not the WhatsApp key.id."
+      }
+    },
+    "required": [
+      "messageId"
+    ],
+    "additionalProperties": false
+  },
+  "response": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "method",
+      "result"
+    ],
+    "properties": {
+      "method": {
+        "const": "getInteractiveResponse"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "description": "Exact Evolution archived Message.id, not the WhatsApp key.id."
+          },
+          "response": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "buttons",
+                      "template",
+                      "list"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "\\S",
+                    "not": {
+                      "pattern": "[\\u0000-\\u001f\\u007f]"
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "native_flow"
+                    ]
+                  },
+                  "name": {
+                    "enum": [
+                      "quick_reply",
+                      "single_select"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "\\S",
+                    "not": {
+                      "pattern": "[\\u0000-\\u001f\\u007f]"
+                    }
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "type",
+                  "name",
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "native_flow"
+                    ]
+                  },
+                  "name": {
+                    "enum": [
+                      "form_message",
+                      "galaxy_message"
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "hasParsedResponse": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name",
+                  "hasParsedResponse"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "parentMessageId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "not": {
+              "pattern": "\\s"
+            },
+            "description": "Optional distinct outgoing archive primary row ID matched to the actual stored selected-choice quote in the same direct conversation (parent recorded no later than reply). Omission means unverified; not a native quote ID, choice membership, delivery, campaign outcome or current-account attribution."
+          }
+        },
+        "required": [
+          "messageId",
+          "response"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "parentMessageId"
+          ]
+        },
+        "then": {
+          "properties": {
+            "response": {
+              "type": "object",
+              "required": [
+                "id"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
