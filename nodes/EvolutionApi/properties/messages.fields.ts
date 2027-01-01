@@ -15,7 +15,7 @@ export const messagesFields: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		required: true,
-		description: 'Exact Evolution archive Message.id, not the WhatsApp message key',
+		description: 'Exact Evolution archive message ID, not the WhatsApp message key',
 		displayOptions: { show: { resource: ['messages-api'], operation: ['get-interactive-response'] } },
 	},
 	{
