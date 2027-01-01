@@ -16,6 +16,7 @@ export async function setRabbitMQ(ef: IExecuteFunctions) {
 		if (resourceForRabbitMQ === 'setRabbitMQ') {
 			const enabled = ef.getNodeParameter('enabled', 0);
 			const rabbitMQEvents = ef.getNodeParameter('rabbitMQEvents', 0) || [];
+			if (enabled === true && (!Array.isArray(rabbitMQEvents) || rabbitMQEvents.length === 0)) throw new NodeOperationError(ef.getNode(), 'Select at least one event before enabling this integration.');
 			if (Array.isArray(rabbitMQEvents) && rabbitMQEvents.includes('GROUP_UPDATE')) {
 				throw new NodeOperationError(ef.getNode(), 'GROUP_UPDATE is not supported by the draft API. Select GROUPS_UPDATE explicitly and save the workflow.');
 			}
@@ -63,7 +64,7 @@ export async function setRabbitMQ(ef: IExecuteFunctions) {
 			},
 		};
 	} catch (error) {
-		if (error instanceof NodeOperationError && error.message.startsWith('GROUP_UPDATE') && !ef.continueOnFail()) throw error;
+		if (error instanceof NodeOperationError && (error.message.startsWith('GROUP_UPDATE') || error.message.startsWith('Select at least one event')) && !ef.continueOnFail()) throw error;
 		const errorData = {
 			success: false,
 			error: {
