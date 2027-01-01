@@ -1,11 +1,11 @@
 import { IExecuteFunctions, IRequestOptions } from 'n8n-workflow';
 
-export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestOptions) {
+export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestOptions, allowLive = true) {
 	const credentials = await ef.getCredentials('evolutionApi');
 	const serverUrl = credentials['server-url'];
 	const apiKey = credentials.apikey;
 	const archiveApiKey = credentials.archiveApiKey;
-	const live = ef.getNodeParameter('live', 0, false) === true;
+	const live = allowLive && ef.getNodeParameter('live', 0, false) === true;
 
 	const requestOptions: IRequestOptions = {
 		...options,

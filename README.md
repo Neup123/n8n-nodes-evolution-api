@@ -47,6 +47,8 @@ For participant webhooks, an `@lid` value is not a phone number. Evolution API 5
 
 **Instances → Set Behavior** also exposes the API's complete Automation Safety & Pacing policy: bounded typing indicators, instance/recipient rate limits, quiet hours, suppression and optional recipient allowlisting, configurable exact/near-duplicate blocking, failure pauses, audit retention, and a durable cooldown queue for text messages. Use **Messages → Get Outbound Queue** to inspect its schedule and **Messages → Clear Outbound Queue** to cancel unsent work. See the [n8n policy guide](docs/outbound-automation-safety.md) and [API policy reference](https://github.com/Neup123/evolution-api/blob/main/docs/outbound-automation-safety.md).
 
+The draft **Message → Get Interactive Response** operation reads bounded local archive evidence; see [compatibility and limits](docs/interactive-response-draft.md).
+
 ## Building webhook workflows
 
 This fork provides a dedicated AsyncAPI contract—the webhook/event equivalent of Swagger—with all 49 Evolution webhook

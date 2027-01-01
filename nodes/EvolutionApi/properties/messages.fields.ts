@@ -2,6 +2,23 @@ import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
 	{
+		displayName: 'Instance Name',
+		name: 'interactiveInstanceName',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: { show: { resource: ['messages-api'], operation: ['get-interactive-response'] } },
+	},
+	{
+		displayName: 'Archived Message ID',
+		name: 'interactiveMessageId',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Exact Evolution archive message ID, not the WhatsApp message key',
+		displayOptions: { show: { resource: ['messages-api'], operation: ['get-interactive-response'] } },
+	},
+	{
 		displayName: 'Settings Template ID',
 		name: 'settingsTemplateId',
 		type: 'string',

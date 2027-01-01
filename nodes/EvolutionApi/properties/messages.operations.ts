@@ -12,6 +12,12 @@ export const messagesOperationsOptions: INodeProperties = {
 		},
 	},
 	options: [
+		{
+			name: 'Get Interactive Response',
+			action: 'Get interactive response',
+			description: 'Read bounded interactive response evidence from the local message archive',
+			value: 'get-interactive-response',
+		},
 		// Option = Send Text Message
 		{
 			// Send Text
