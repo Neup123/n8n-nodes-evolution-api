@@ -151,12 +151,20 @@ export const eventsFields: INodeProperties[] = [
 				value: 'GROUP_JOIN_REQUEST',
 			},
 			{
+				name: 'GROUP_MEMBER_TAG_UPDATE',
+				value: 'GROUP_MEMBER_TAG_UPDATE',
+			},
+			{
 				name: 'GROUP_PARTICIPANTS_UPDATE',
 				value: 'GROUP_PARTICIPANTS_UPDATE',
 			},
 			{
 				name: 'GROUP_UPDATE',
 				value: 'GROUP_UPDATE',
+			},
+			{
+				name: 'GROUPS_UPDATE',
+				value: 'GROUPS_UPDATE',
 			},
 			{
 				name: 'GROUPS_UPSERT',
@@ -183,6 +191,22 @@ export const eventsFields: INodeProperties[] = [
 				value: 'MESSAGES_EDITED',
 			},
 			{
+				name: 'MESSAGES_MEDIA_UPDATE',
+				value: 'MESSAGES_MEDIA_UPDATE',
+			},
+			{
+				name: 'MESSAGES_REACTION',
+				value: 'MESSAGES_REACTION',
+			},
+			{
+				name: 'MESSAGING_HISTORY_STATUS',
+				value: 'MESSAGING_HISTORY_STATUS',
+			},
+			{
+				name: 'MESSAGE_CAPPING_UPDATE',
+				value: 'MESSAGE_CAPPING_UPDATE',
+			},
+			{
 				name: 'MESSAGES_SET',
 				value: 'MESSAGES_SET',
 			},
@@ -205,6 +229,10 @@ export const eventsFields: INodeProperties[] = [
 			{
 				name: 'QRCODE_UPDATED',
 				value: 'QRCODE_UPDATED',
+			},
+			{
+				name: 'SEND_MESSAGE_UPDATE',
+				value: 'SEND_MESSAGE_UPDATE',
 			},
 			{
 				name: 'SEND_MESSAGE',
@@ -327,12 +355,20 @@ export const eventsFields: INodeProperties[] = [
 				value: 'GROUP_JOIN_REQUEST',
 			},
 			{
+				name: 'GROUP_MEMBER_TAG_UPDATE',
+				value: 'GROUP_MEMBER_TAG_UPDATE',
+			},
+			{
 				name: 'GROUP_PARTICIPANTS_UPDATE',
 				value: 'GROUP_PARTICIPANTS_UPDATE',
 			},
 			{
 				name: 'GROUP_UPDATE',
 				value: 'GROUP_UPDATE',
+			},
+			{
+				name: 'GROUPS_UPDATE',
+				value: 'GROUPS_UPDATE',
 			},
 			{
 				name: 'GROUPS_UPSERT',
@@ -359,6 +395,22 @@ export const eventsFields: INodeProperties[] = [
 				value: 'MESSAGES_EDITED',
 			},
 			{
+				name: 'MESSAGES_MEDIA_UPDATE',
+				value: 'MESSAGES_MEDIA_UPDATE',
+			},
+			{
+				name: 'MESSAGES_REACTION',
+				value: 'MESSAGES_REACTION',
+			},
+			{
+				name: 'MESSAGING_HISTORY_STATUS',
+				value: 'MESSAGING_HISTORY_STATUS',
+			},
+			{
+				name: 'MESSAGE_CAPPING_UPDATE',
+				value: 'MESSAGE_CAPPING_UPDATE',
+			},
+			{
 				name: 'MESSAGES_SET',
 				value: 'MESSAGES_SET',
 			},
@@ -381,6 +433,10 @@ export const eventsFields: INodeProperties[] = [
 			{
 				name: 'QRCODE_UPDATED',
 				value: 'QRCODE_UPDATED',
+			},
+			{
+				name: 'SEND_MESSAGE_UPDATE',
+				value: 'SEND_MESSAGE_UPDATE',
 			},
 			{
 				name: 'SEND_MESSAGE',
