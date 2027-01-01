@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const { storedMessageEvidence } = createRequire(import.meta.url)('../dist/nodes/EvolutionApi/execute/messages/storedMessageEvidence.js');
+let request;
+const params = { operation: 'get-message-evidence', storedEvidenceInstance: 'demo', storedEvidenceId: 'archive_1', live: true };
+const ef = { getNode: () => ({ name: 'test', type: 'test', typeVersion: 1, position: [0,0], parameters: params }), getNodeParameter: (key, _, fallback) => params[key] ?? fallback, getCredentials: async () => ({ 'server-url': 'https://example.invalid', apikey: 'synthetic' }), helpers: { request: async options => { request = options; return { result: null }; } } };
+await storedMessageEvidence(ef); assert.equal(request.uri, 'https://example.invalid/baileys/messages/getMessageEvidence/demo'); assert.deepEqual(request.body, {messageId:'archive_1'}); assert.equal(request.qs, undefined);
+params.operation = 'mark-stored-played'; request = undefined; await assert.rejects(() => storedMessageEvidence(ef)); assert.equal(request, undefined);
+params.confirmPlayedReceipt = true; await storedMessageEvidence(ef); assert.equal(request.uri, 'https://example.invalid/baileys/messages/markPlayed/demo');
+params.storedEvidenceId = 'bad/id'; request = undefined; await assert.rejects(() => storedMessageEvidence(ef)); assert.equal(request, undefined);
+console.log('stored message evidence smoke passed');

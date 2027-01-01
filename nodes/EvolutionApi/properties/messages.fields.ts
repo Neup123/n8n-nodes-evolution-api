@@ -1,6 +1,9 @@
 import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
+	{ displayName: 'Instance Name', name: 'storedEvidenceInstance', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['messages-api'], operation: ['get-message-evidence', 'mark-stored-played'] } } },
+	{ displayName: 'Archived Message ID', name: 'storedEvidenceId', type: 'string', default: '', required: true, description: 'Exact Evolution archive message ID, not a WhatsApp key', displayOptions: { show: { resource: ['messages-api'], operation: ['get-message-evidence', 'mark-stored-played'] } } },
+	{ displayName: 'Confirm Played Receipt', name: 'confirmPlayedReceipt', type: 'boolean', default: false, description: 'Whether to send a played receipt; this can be visible to group members', displayOptions: { show: { resource: ['messages-api'], operation: ['mark-stored-played'] } } },
 	{ displayName: 'Instance Name', name: 'accountObservationInstance', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['messages-api'], operation: ['get-default-disappearing-mode', 'get-new-chat-thread-cap'] } } },
 	{ displayName: 'Instance Name', name: 'groupEvidenceInstance', type: 'string', default: '', required: true,
 	  displayOptions: { show: { resource: ['messages-api'], operation: ['get-group-metadata-batch', 'get-community-subgroup-counts'] } } },
