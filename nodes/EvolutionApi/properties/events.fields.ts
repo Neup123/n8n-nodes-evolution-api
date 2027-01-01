@@ -112,6 +112,10 @@ export const eventsFields: INodeProperties[] = [
 		default: [],
 		options: [
 			{
+				name: 'APPLICATION_STARTUP',
+				value: 'APPLICATION_STARTUP',
+			},
+			{
 				name: 'BLOCKLIST_SET',
 				value: 'BLOCKLIST_SET',
 			},
@@ -192,6 +196,14 @@ export const eventsFields: INodeProperties[] = [
 				value: 'LABELS_EDIT',
 			},
 			{
+				name: 'INSTANCE_CREATE',
+				value: 'INSTANCE_CREATE',
+			},
+			{
+				name: 'INSTANCE_DELETE',
+				value: 'INSTANCE_DELETE',
+			},
+			{
 				name: 'LID_MAPPING_UPDATE',
 				value: 'LID_MAPPING_UPDATE',
 			},
@@ -252,6 +264,10 @@ export const eventsFields: INodeProperties[] = [
 				value: 'NEWSLETTER_VIEW',
 			},
 			{
+				name: 'LOGOUT_INSTANCE',
+				value: 'LOGOUT_INSTANCE',
+			},
+			{
 				name: 'PRESENCE_UPDATE',
 				value: 'PRESENCE_UPDATE',
 			},
@@ -264,6 +280,10 @@ export const eventsFields: INodeProperties[] = [
 				value: 'SEND_MESSAGE_UPDATE',
 			},
 			{
+				name: 'REMOVE_INSTANCE',
+				value: 'REMOVE_INSTANCE',
+			},
+			{
 				name: 'SEND_MESSAGE',
 				value: 'SEND_MESSAGE',
 			},
@@ -274,6 +294,10 @@ export const eventsFields: INodeProperties[] = [
 			{
 				name: 'SETTINGS_UPDATE',
 				value: 'SETTINGS_UPDATE',
+			},
+			{
+				name: 'STATUS_INSTANCE',
+				value: 'STATUS_INSTANCE',
 			},
 			{
 				name: 'TYPEBOT_START',
@@ -349,6 +373,10 @@ export const eventsFields: INodeProperties[] = [
 		default: [],
 		options: [
 			{
+				name: 'APPLICATION_STARTUP',
+				value: 'APPLICATION_STARTUP',
+			},
+			{
 				name: 'BLOCKLIST_SET',
 				value: 'BLOCKLIST_SET',
 			},
@@ -429,6 +457,14 @@ export const eventsFields: INodeProperties[] = [
 				value: 'LABELS_EDIT',
 			},
 			{
+				name: 'INSTANCE_CREATE',
+				value: 'INSTANCE_CREATE',
+			},
+			{
+				name: 'INSTANCE_DELETE',
+				value: 'INSTANCE_DELETE',
+			},
+			{
 				name: 'LID_MAPPING_UPDATE',
 				value: 'LID_MAPPING_UPDATE',
 			},
@@ -489,6 +525,10 @@ export const eventsFields: INodeProperties[] = [
 				value: 'NEWSLETTER_VIEW',
 			},
 			{
+				name: 'LOGOUT_INSTANCE',
+				value: 'LOGOUT_INSTANCE',
+			},
+			{
 				name: 'PRESENCE_UPDATE',
 				value: 'PRESENCE_UPDATE',
 			},
@@ -501,6 +541,10 @@ export const eventsFields: INodeProperties[] = [
 				value: 'SEND_MESSAGE_UPDATE',
 			},
 			{
+				name: 'REMOVE_INSTANCE',
+				value: 'REMOVE_INSTANCE',
+			},
+			{
 				name: 'SEND_MESSAGE',
 				value: 'SEND_MESSAGE',
 			},
@@ -511,6 +555,10 @@ export const eventsFields: INodeProperties[] = [
 			{
 				name: 'SETTINGS_UPDATE',
 				value: 'SETTINGS_UPDATE',
+			},
+			{
+				name: 'STATUS_INSTANCE',
+				value: 'STATUS_INSTANCE',
 			},
 			{
 				name: 'TYPEBOT_START',
