@@ -12,6 +12,8 @@ export const messagesOperationsOptions: INodeProperties = {
 		},
 	},
 	options: [
+		{ name: 'Mark Archived Messages Read', action: 'Mark archived messages read', description: 'Send read receipts for eligible stored messages', value: 'read-stored-messages' },
+		{ name: 'Vote on Archived Poll', action: 'Vote on archived poll', description: 'Vote on an eligible stored incoming poll', value: 'vote-stored-poll' },
 		{ name: 'Get Archived Message Evidence', action: 'Get archived message evidence', description: 'Read bounded stored message identity and playback evidence', value: 'get-message-evidence' },
 		{ name: 'Mark Archived Message Played', action: 'Mark archived message played', description: 'Send a played receipt for one eligible stored incoming message', value: 'mark-stored-played' },
 		{ name: 'Get Default Disappearing Mode', action: 'Get default disappearing mode', description: 'Read the observed account default timer', value: 'get-default-disappearing-mode' },

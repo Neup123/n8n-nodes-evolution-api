@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const { storedAction } = createRequire(import.meta.url)('../dist/nodes/EvolutionApi/execute/messages/storedAction.js');
+let request, retryOnFail = false;
+const params = { operation:'read-stored-messages', storedActionInstance:'demo', storedActionIds:'a,b', storedActionConfirm:true };
+const ef = { getNode:()=>({name:'test',type:'test',typeVersion:1,position:[0,0],parameters:params,retryOnFail}), getNodeParameter:(key,_,fallback)=>params[key]??fallback, getCredentials:async()=>({'server-url':'https://example.invalid',apikey:'synthetic'}), helpers:{request:async options=>{request=options;return {result:null};}} };
+params.storedActionConfirm=false; await assert.rejects(()=>storedAction(ef), /Confirm/); assert.equal(request,undefined); params.storedActionConfirm=true;
+await storedAction(ef); assert.deepEqual(request.body,{messageIds:['a','b']}); assert.equal(request.qs,undefined);
+retryOnFail=true; request=undefined; await assert.rejects(()=>storedAction(ef)); assert.equal(request,undefined); retryOnFail=false;
+params.operation='vote-stored-poll'; params.storedActionConfirm=false; request=undefined; await assert.rejects(()=>storedAction(ef), /Confirm/); assert.equal(request,undefined); params.storedActionConfirm=true; params.storedActionPollId='poll_1'; params.storedActionOptions='[]'; await storedAction(ef); assert.deepEqual(request.body,{messageId:'poll_1',selectedOptions:[]});
+params.storedActionOptions='["x","x"]'; request=undefined; await assert.rejects(()=>storedAction(ef)); assert.equal(request,undefined);
+console.log('stored actions smoke passed');
