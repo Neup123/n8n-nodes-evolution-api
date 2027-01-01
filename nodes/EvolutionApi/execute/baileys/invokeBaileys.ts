@@ -87,6 +87,9 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 		if (schema.enum && !schema.enum.includes(normalized)) {
 			throw new NodeOperationError(ef.getNode(), `${parameter.name} has an unsupported value.`);
 		}
+		if (Array.isArray(normalized) && schema.items?.type === 'object' && normalized.some((item) => item === null || typeof item !== 'object' || Array.isArray(item))) {
+			throw new NodeOperationError(ef.getNode(), `${parameter.name} requires object items.`);
+		}
 		if (Array.isArray(normalized) && schema.minItems !== undefined && normalized.length < schema.minItems) {
 			throw new NodeOperationError(ef.getNode(), `${parameter.name} requires at least ${schema.minItems} item(s).`);
 		}
