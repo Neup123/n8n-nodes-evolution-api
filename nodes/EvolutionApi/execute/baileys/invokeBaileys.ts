@@ -56,7 +56,7 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 
 	for (const parameter of definition.parameters) {
 		const fieldName = baileysParameterFieldName(method, parameter.name);
-		const schema = parameter.schema as { type?: string; items?: { type?: string }; enum?: readonly unknown[] };
+		const schema = parameter.schema as { type?: string; items?: { type?: string }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
 		const explicit = isStableExplicitField(fieldName);
 		if (explicit && !Object.prototype.hasOwnProperty.call(savedParameters, fieldName)) continue;
 		const value = ef.getNodeParameter(fieldName, 0, explicit ? undefined : schema.enum?.[0]);
@@ -72,6 +72,12 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 				: schema.type === 'object' || schema.type === 'array' || !schema.type
 				? parseJsonParameter(ef, parameter.name, value)
 				: value;
+		if (Array.isArray(normalized) && schema.minItems !== undefined && normalized.length < schema.minItems) {
+			throw new NodeOperationError(ef.getNode(), `${parameter.name} requires at least ${schema.minItems} item(s).`);
+		}
+		if (Array.isArray(normalized) && schema.items?.type === 'string' && schema.uniqueItems && new Set(normalized).size !== normalized.length) {
+			throw new NodeOperationError(ef.getNode(), `${parameter.name} requires unique items.`);
+		}
 		// An empty new options object has no effect; omit it for older servers.
 		if (explicit && normalized && typeof normalized === 'object' && !Array.isArray(normalized) && Object.keys(normalized).length === 0) continue;
 		body[parameter.name] = normalized;
