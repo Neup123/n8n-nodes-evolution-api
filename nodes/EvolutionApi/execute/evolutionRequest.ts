@@ -8,9 +8,15 @@ export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestO
 	const live = allowLive && ef.getNodeParameter('live', 0, false) === true;
 	const query = { ...(options.qs || {}) };
 	if (!allowLive) delete query.live;
+	let body = options.body;
+	if (!allowLive && body && typeof body === 'object' && !Array.isArray(body) && Object.getPrototypeOf(body) === Object.prototype) {
+		body = { ...body };
+		delete body.live;
+	}
 
 	const requestOptions: IRequestOptions = {
 		...options,
+		body,
 		headers: {
 			apikey: apiKey,
 			...(archiveApiKey ? { 'x-archive-key': archiveApiKey } : {}),
