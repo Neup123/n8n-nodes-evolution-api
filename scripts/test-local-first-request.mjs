@@ -20,4 +20,12 @@ assert.deepEqual(observed.body,{messageId:'synthetic'});
 assert.deepEqual(original,{live:true,messageId:'synthetic'});
 await evolutionRequest(ef,{uri:'/synthetic',method:'POST',body:original},true);
 assert.equal(observed.body.live,true);
+observed = undefined;
+for (const body of ['{\"live\":true}', [1], Buffer.from('synthetic')]) {
+ await assert.rejects(() => evolutionRequest(ef,{uri:'/synthetic',method:'POST',body},false),/plain object/);
+ assert.equal(observed,undefined);
+}
+const withoutPrototype=Object.assign(Object.create(null),{live:true,messageId:'synthetic'});
+await evolutionRequest(ef,{uri:'/synthetic',method:'POST',body:withoutPrototype},false);
+assert.deepEqual(observed.body,{messageId:'synthetic'});
 console.log('Synthetic local-first request smoke passed; no network calls');
