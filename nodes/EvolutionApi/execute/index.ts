@@ -19,6 +19,7 @@ import { sendPoll } from './messages/sendPoll';
 import { sendContact } from './messages/sendContact';
 import { sendStories } from './messages/sendStories';
 import { sendText } from './messages/sendText';
+import { storedAction } from './messages/storedAction';
 import { storedMessageEvidence } from './messages/storedMessageEvidence';
 import { accountObservation } from './messages/accountObservation';
 import { groupEvidence } from './messages/groupEvidence';
@@ -139,6 +140,8 @@ export const resourceOperationsFunctions: ResourceOperationFunctions = {
 		'set-proxy': setProxy,
 	},
 	'messages-api': {
+		'read-stored-messages': storedAction,
+		'vote-stored-poll': storedAction,
 		'get-message-evidence': storedMessageEvidence,
 		'mark-stored-played': storedMessageEvidence,
 		'get-default-disappearing-mode': accountObservation,

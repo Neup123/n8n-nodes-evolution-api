@@ -1,6 +1,12 @@
 import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
+	{ displayName: 'Instance Name', name: 'storedActionInstance', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['messages-api'], operation: ['read-stored-messages', 'vote-stored-poll'] } } },
+	{ displayName: 'Archived Message IDs', name: 'storedActionIds', type: 'string', default: '', required: true, description: 'One to 100 distinct archive IDs separated by commas', displayOptions: { show: { resource: ['messages-api'], operation: ['read-stored-messages'] } } },
+	{ displayName: 'Per Chat', name: 'storedActionPerChat', type: 'boolean', default: false, description: 'Whether to request chat-specific receipts, which may be visible to group members', displayOptions: { show: { resource: ['messages-api'], operation: ['read-stored-messages'] } } },
+	{ displayName: 'Archived Poll ID', name: 'storedActionPollId', type: 'string', default: '', required: true, description: 'Exact archive message ID of the incoming poll', displayOptions: { show: { resource: ['messages-api'], operation: ['vote-stored-poll'] } } },
+	{ displayName: 'Selected Options JSON', name: 'storedActionOptions', type: 'json', default: '[]', description: 'Exact distinct option labels as a JSON array; an empty array clears the vote', displayOptions: { show: { resource: ['messages-api'], operation: ['vote-stored-poll'] } } },
+	{ displayName: 'Confirm Action', name: 'storedActionConfirm', type: 'boolean', default: false, description: 'Whether to send the selected receipt or poll vote', displayOptions: { show: { resource: ['messages-api'], operation: ['read-stored-messages', 'vote-stored-poll'] } } },
 	{ displayName: 'Instance Name', name: 'storedEvidenceInstance', type: 'string', default: '', required: true, displayOptions: { show: { resource: ['messages-api'], operation: ['get-message-evidence', 'mark-stored-played'] } } },
 	{ displayName: 'Archived Message ID', name: 'storedEvidenceId', type: 'string', default: '', required: true, description: 'Exact Evolution archive message ID, not a WhatsApp key', displayOptions: { show: { resource: ['messages-api'], operation: ['get-message-evidence', 'mark-stored-played'] } } },
 	{ displayName: 'Confirm Played Receipt', name: 'confirmPlayedReceipt', type: 'boolean', default: false, description: 'Whether to send a played receipt; this can be visible to group members', displayOptions: { show: { resource: ['messages-api'], operation: ['mark-stored-played'] } } },
