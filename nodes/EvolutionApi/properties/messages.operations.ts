@@ -12,6 +12,8 @@ export const messagesOperationsOptions: INodeProperties = {
 		},
 	},
 	options: [
+		{ name: 'Get Archived Message Evidence', action: 'Get archived message evidence', description: 'Read bounded stored message identity and playback evidence', value: 'get-message-evidence' },
+		{ name: 'Mark Archived Message Played', action: 'Mark archived message played', description: 'Send a played receipt for one eligible stored incoming message', value: 'mark-stored-played' },
 		{ name: 'Get Default Disappearing Mode', action: 'Get default disappearing mode', description: 'Read the observed account default timer', value: 'get-default-disappearing-mode' },
 		{ name: 'Get New Chat Thread Cap', action: 'Get new chat thread cap', description: 'Read observed account thread cap facts', value: 'get-new-chat-thread-cap' },
 		{ name: 'Get Group Metadata Batch', action: 'Get group metadata batch', description: 'Read verified metadata for selected groups', value: 'get-group-metadata-batch' },
