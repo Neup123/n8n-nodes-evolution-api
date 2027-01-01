@@ -20,7 +20,7 @@ export async function setWebhook(ef: IExecuteFunctions) {
 			const webhookBase64 = ef.getNodeParameter('webhookBase64', 0);
 			const webhookEvents = ef.getNodeParameter('webhookEvents', 0) || [];
 			if (enabled === true && (!Array.isArray(webhookEvents) || webhookEvents.length === 0)) throw new NodeOperationError(ef.getNode(), 'Select at least one event before enabling this integration.');
-			if (Array.isArray(webhookEvents) && webhookEvents.includes('GROUP_UPDATE')) {
+			if (enabled === true && Array.isArray(webhookEvents) && webhookEvents.includes('GROUP_UPDATE')) {
 				throw new NodeOperationError(ef.getNode(), 'GROUP_UPDATE is not supported by the draft API. Select GROUPS_UPDATE explicitly and save the workflow.');
 			}
 
@@ -30,7 +30,7 @@ export async function setWebhook(ef: IExecuteFunctions) {
 					url: webhookUrl,
 					webhookByEvents,
 					webhookBase64,
-					events: webhookEvents,
+					events: enabled === false ? [] : webhookEvents,
 				},
 			};
 
