@@ -2,6 +2,11 @@ import { INodeProperties } from 'n8n-workflow';
 
 export const messagesFields: INodeProperties[] = [
 	{
+		displayName: 'Instance Name', name: 'statusMutesInstanceName', type: 'string', default: '', required: true,
+		description: 'Instance whose locally observed status mute changes should be read',
+		displayOptions: { show: { resource: ['messages-api'], operation: ['get-observed-status-mutes'] } },
+	},
+	{
 		displayName: 'Instance Name',
 		name: 'interactiveInstanceName',
 		type: 'string',
