@@ -19,6 +19,7 @@ import { sendPoll } from './messages/sendPoll';
 import { sendContact } from './messages/sendContact';
 import { sendStories } from './messages/sendStories';
 import { sendText } from './messages/sendText';
+import { getObservedStatusMutes } from './messages/getObservedStatusMutes';
 import { getInteractiveResponse } from './messages/getInteractiveResponse';
 import { sendVideo } from './messages/sendVideo';
 import { outboundQueue } from './messages/outboundQueue';
@@ -134,6 +135,7 @@ export const resourceOperationsFunctions: ResourceOperationFunctions = {
 		'set-proxy': setProxy,
 	},
 	'messages-api': {
+		'get-observed-status-mutes': getObservedStatusMutes,
 		'get-interactive-response': getInteractiveResponse,
 		'send-text': sendText,
 		'outbound-queue': outboundQueue,
