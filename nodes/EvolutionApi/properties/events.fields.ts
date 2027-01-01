@@ -101,6 +101,7 @@ export const eventsFields: INodeProperties[] = [
 		displayName: 'Events',
 		name: 'webhookEvents',
 		type: 'multiOptions',
+		description: 'Selected events may include account or contact information; use a trusted destination. Empty-selection behavior depends on the server.',
 		displayOptions: {
 			show: {
 				resource: ['events-api'],
@@ -337,6 +338,7 @@ export const eventsFields: INodeProperties[] = [
 		displayName: 'Events',
 		name: 'rabbitMQEvents',
 		type: 'multiOptions',
+		description: 'Selected events may include account or contact information; use a trusted destination. Empty-selection behavior depends on the server.',
 		displayOptions: {
 			show: {
 				resource: ['events-api'],
