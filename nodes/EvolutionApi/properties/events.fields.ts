@@ -147,6 +147,10 @@ export const eventsFields: INodeProperties[] = [
 				value: 'CONTACTS_UPSERT',
 			},
 			{
+				name: 'GROUP_JOIN_REQUEST',
+				value: 'GROUP_JOIN_REQUEST',
+			},
+			{
 				name: 'GROUP_PARTICIPANTS_UPDATE',
 				value: 'GROUP_PARTICIPANTS_UPDATE',
 			},
@@ -167,12 +171,24 @@ export const eventsFields: INodeProperties[] = [
 				value: 'LABELS_EDIT',
 			},
 			{
+				name: 'LID_MAPPING_UPDATE',
+				value: 'LID_MAPPING_UPDATE',
+			},
+			{
 				name: 'MESSAGES_DELETE',
 				value: 'MESSAGES_DELETE',
 			},
 			{
+				name: 'MESSAGES_EDITED',
+				value: 'MESSAGES_EDITED',
+			},
+			{
 				name: 'MESSAGES_SET',
 				value: 'MESSAGES_SET',
+			},
+			{
+				name: 'MESSAGE_RECEIPT_UPDATE',
+				value: 'MESSAGE_RECEIPT_UPDATE',
 			},
 			{
 				name: 'MESSAGES_UPDATE',
@@ -307,6 +323,10 @@ export const eventsFields: INodeProperties[] = [
 				value: 'CONTACTS_UPSERT',
 			},
 			{
+				name: 'GROUP_JOIN_REQUEST',
+				value: 'GROUP_JOIN_REQUEST',
+			},
+			{
 				name: 'GROUP_PARTICIPANTS_UPDATE',
 				value: 'GROUP_PARTICIPANTS_UPDATE',
 			},
@@ -327,12 +347,24 @@ export const eventsFields: INodeProperties[] = [
 				value: 'LABELS_EDIT',
 			},
 			{
+				name: 'LID_MAPPING_UPDATE',
+				value: 'LID_MAPPING_UPDATE',
+			},
+			{
 				name: 'MESSAGES_DELETE',
 				value: 'MESSAGES_DELETE',
 			},
 			{
+				name: 'MESSAGES_EDITED',
+				value: 'MESSAGES_EDITED',
+			},
+			{
 				name: 'MESSAGES_SET',
 				value: 'MESSAGES_SET',
+			},
+			{
+				name: 'MESSAGE_RECEIPT_UPDATE',
+				value: 'MESSAGE_RECEIPT_UPDATE',
 			},
 			{
 				name: 'MESSAGES_UPDATE',
