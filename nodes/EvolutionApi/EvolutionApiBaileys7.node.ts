@@ -28,7 +28,7 @@ export class EvolutionApiBaileys7 implements INodeType {
 		const savedParameters = this.getNode().parameters as Record<string, unknown>;
 		const resource = savedParameters.resource as string | undefined;
 		const operation = savedParameters.operation as string | undefined;
-		if (!resource || !operation) {
+		if (typeof resource !== 'string' || !resource || typeof operation !== 'string' || !operation) {
 			throw new NodeApiError(this.getNode(), {
 				message: 'Resource or operation is missing',
 				description: 'Open this node, select its resource and operation again, then save the workflow.',
