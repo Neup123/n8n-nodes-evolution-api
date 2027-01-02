@@ -60,7 +60,7 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 
 	for (const parameter of definition.parameters) {
 		const fieldName = baileysParameterFieldName(method, parameter.name);
-		const schema = parameter.schema as { type?: string; items?: { type?: string; minLength?: number; required?: readonly string[]; properties?: Record<string, { type?: string }> }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
+		const schema = parameter.schema as { type?: string; items?: { type?: string; minLength?: number; required?: readonly string[]; properties?: Record<string, { type?: string }>; additionalProperties?: boolean }; enum?: readonly unknown[]; minItems?: number; uniqueItems?: boolean };
 		const explicit = isStableExplicitField(fieldName);
 		if (explicit && !Object.prototype.hasOwnProperty.call(savedParameters, fieldName)) continue;
 		const value = ef.getNodeParameter(fieldName, 0, explicit ? undefined : schema.enum?.[0]);
@@ -95,6 +95,9 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 		}
 		if (Array.isArray(normalized) && schema.items?.type === 'object' && schema.items.properties) {
 			for (const item of normalized) {
+				if (schema.items.additionalProperties === false && Object.keys(item).some((key) => !Object.prototype.hasOwnProperty.call(schema.items!.properties, key))) {
+					throw new NodeOperationError(ef.getNode(), `${parameter.name} has an object item with an unsupported field.`);
+				}
 				for (const [key, property] of Object.entries(schema.items.properties)) {
 					if (Object.prototype.hasOwnProperty.call(item, key) && ['string', 'boolean'].includes(property.type ?? '') && typeof item[key] !== property.type) {
 						throw new NodeOperationError(ef.getNode(), `${parameter.name} has an object item with an invalid field type.`);
