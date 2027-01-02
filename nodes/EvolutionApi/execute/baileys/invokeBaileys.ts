@@ -48,7 +48,7 @@ export async function executeBaileysMethod(ef: IExecuteFunctions) {
 	const savedParameters = ef.getNode().parameters as Record<string, unknown>;
 	const instanceName = ef.getNodeParameter('instanceName', 0, '') as string;
 	const method = savedParameters.operation as MethodName;
-	if (!method || !BAILEYS_METHOD_METADATA[method]) {
+	if (!method || !Object.prototype.hasOwnProperty.call(BAILEYS_METHOD_METADATA, method)) {
 		throw new NodeOperationError(ef.getNode(), 'Select a valid Baileys operation and save the workflow before executing it.');
 	}
 	if (!instanceName.trim()) {
