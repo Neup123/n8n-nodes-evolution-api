@@ -11,7 +11,7 @@ export async function evolutionRequest(ef: IExecuteFunctions, options: IRequestO
 		...options,
 		headers: {
 			apikey: apiKey,
-			...(archiveApiKey ? { 'x-archive-key': archiveApiKey } : {}),
+			...(archiveApiKey && (options.uri === '/archive' || options.uri.startsWith('/archive/')) ? { 'x-archive-key': archiveApiKey } : {}),
 			...(options.headers || {}),
 		},
 		uri: `${serverUrl}${options.uri}`,
