@@ -34,7 +34,8 @@ export class EvolutionApiBaileys7 implements INodeType {
 				description: 'Open this node, select its resource and operation again, then save the workflow.',
 			});
 		}
-		const fn = resourceOperationsFunctions[resource]?.[operation];
+		const resourceMap = Object.prototype.hasOwnProperty.call(resourceOperationsFunctions, resource) ? resourceOperationsFunctions[resource] : undefined;
+		const fn = resourceMap && Object.prototype.hasOwnProperty.call(resourceMap, operation) ? resourceMap[operation] : undefined;
 		if (!fn) {
 			throw new NodeApiError(this.getNode(), {
 				message: 'Operation not supported',
