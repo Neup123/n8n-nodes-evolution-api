@@ -38,7 +38,7 @@ export async function archiveOperation(ef: IExecuteFunctions) {
 		tombstones: { method: 'GET', uri: `/archive/purges/tombstones/${instanceName}` },
 		verify: { method: 'POST', uri: `/archive/verify/${instanceName}` },
 	};
-	const selected = map[operation];
+	const selected = Object.prototype.hasOwnProperty.call(map, operation) ? map[operation] : undefined;
 	const options: IRequestOptions = { method: selected.method, uri: selected.uri, json: true };
 	if (
 		[
