@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: Neup123/evolution-api
-          ref: eb825043ef09ad4f3c7c0940ca22ff66a2e7b52e
+          ref: 6e45b492bb23ccb4b43c037b8ab6a7fced372f86
           path: .contract-api
           persist-credentials: false
       - name: Verify pinned API contract files
